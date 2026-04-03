@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vedant Thorat — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ══ CURSOR ══ -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">VT</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="assets/Vedant_Thorat_CV.pdf" download class="btn-nav">Download CV</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-tag">👋 Hello, I'm</span>
+      <h1 class="hero-name">Vedant<br/><span>Thorat</span></h1>
+      <p class="hero-sub">Full Stack Developer &amp; IT Graduate</p>
+      <p class="hero-desc">Building modern web apps with clean code and creative thinking. Passionate about Full Stack, Data Analytics &amp; Cybersecurity.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>2+</span><p>Projects</p></div>
+        <div class="stat"><span>5+</span><p>Certifications</p></div>
+        <div class="stat"><span>70</span><p>WPM Typing</p></div>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="photo-ring"></div>
+      <div class="photo-ring ring2"></div>
+      <img src="assets/photo.jpg" alt="Vedant Thorat" class="hero-photo" id="heroPhoto"/>
+      <div class="photo-badge"><i class="fa-solid fa-code"></i> Dev</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Motivated and quick-learning IT graduate currently pursuing <strong>M.Sc. IT</strong> at Pillai College, Mumbai. I have a strong interest in <strong>Full Stack Development</strong>, Data Analytics, and Cybersecurity.</p>
+        <p>I've worked as a <strong>Full Stack Developer Intern</strong> at CNC Web World Technologies, where I built real-world web applications and gained deep industry experience.</p>
+        <p>Apart from tech, I'm a <strong>State-Level Karate &amp; Swimming athlete</strong> — discipline and consistency define both my sport and my code.</p>
+        <div class="about-links">
+          <a href="https://github.com/Vedant-1530" target="_blank" class="social-link"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/vedant-thorat-7b05592a9" target="_blank" class="social-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="info-card">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <div>
+            <h4>Education</h4>
+            <p>M.Sc. IT (Pursuing) — Pillai College</p>
+            <p>B.Sc. IT — SIES College | 8.65 CGPI</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-briefcase"></i>
+          <div>
+            <h4>Experience</h4>
+            <p>Full Stack Intern — CNC Web World Technologies</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-trophy"></i>
+          <div>
+            <h4>Achievements</h4>
+            <p>🥈 State Karate — 2nd Place</p>
+            <p>🥉 State Swimming — 3rd Place</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <h4>Location</h4>
+            <p>Mumbai, Maharashtra, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section class="section section-dark" id="skills">
+  <div class="container">
+    <div class="section-tag">Technical Arsenal</div>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+    <div class="skills-grid">
+
+      <div class="skill-category">
+        <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>Languages</h3>
+        <div class="skill-tags">
+          <span>Java</span><span>Python</span><span>JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-icon"><i class="fa-solid fa-globe"></i></div>
+        <h3>Frontend</h3>
+        <div class="skill-tags">
+          <span>HTML</span><span>CSS</span><span>React.js</span><span>Next.js</span><span>JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-icon"><i class="fa-solid fa-server"></i></div>
+        <h3>Backend</h3>
+        <div class="skill-tags">
+          <span>Node.js</span><span>JSP</span><span>Servlets</span><span>MySQL</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-icon"><i class="fa-solid fa-wrench"></i></div>
+        <h3>Tools</h3>
+        <div class="skill-tags">
+          <span>Docker</span><span>Git</span><span>VS Code</span><span>Eclipse</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Cybersecurity</h3>
+        <div class="skill-tags">
+          <span>FTK Imager</span><span>Autopsy</span><span>Oxygen Forensics</span><span>Mobile Edit</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-icon"><i class="fa-solid fa-chart-bar"></i></div>
+        <h3>Data &amp; Cloud</h3>
+        <div class="skill-tags">
+          <span>Power BI</span><span>Cloud Basics</span><span>TCP/IP</span><span>DNS</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-tag">My Work</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card featured">
+        <div class="project-number">01</div>
+        <div class="project-badge">Featured</div>
+        <h3>Evenzaa</h3>
+        <p class="project-type">Full Stack Web Application</p>
+        <p class="project-desc">A platform to help small businesses showcase and manage products online. Features product listing, user profiles, and full CRUD operations with strong backend and database integration.</p>
+        <div class="project-tech">
+          <span>React.js</span><span>Node.js</span><span>MySQL</span><span>HTML/CSS</span>
+        </div>
+        <div class="project-highlights">
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Product Listing &amp; Management</div>
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> User Profiles</div>
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Full CRUD Operations</div>
+        </div>
+        <a href="https://github.com/Vedant-1530" target="_blank" class="project-link">View on GitHub <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">02</div>
+        <h3>QuickEvent Hub</h3>
+        <p class="project-type">Rental Platform</p>
+        <p class="project-desc">A rental platform for party-related products with booking system, product listings, role-based dashboards, and secure authentication.</p>
+        <div class="project-tech">
+          <span>Java</span><span>JSP</span><span>Servlets</span><span>MySQL</span>
+        </div>
+        <div class="project-highlights">
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Booking System</div>
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Role-Based Dashboard</div>
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Secure Auth</div>
+        </div>
+        <a href="https://github.com/Vedant-1530" target="_blank" class="project-link">View on GitHub <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">03</div>
+        <h3>O-X-O Game</h3>
+        <p class="project-type">Mini Project — Tic-Tac-Toe</p>
+        <p class="project-desc">A classic Tic-Tac-Toe game with winner detection logic, game reset functionality, and clean UI built using web technologies.</p>
+        <div class="project-tech">
+          <span>HTML</span><span>CSS</span><span>Java Servlets</span>
+        </div>
+        <div class="project-highlights">
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Winner Detection</div>
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Game Reset</div>
+          <div class="highlight"><i class="fa-solid fa-check-circle"></i> Clean UI</div>
+        </div>
+        <a href="https://github.com/Vedant-1530" target="_blank" class="project-link">View on GitHub <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CERTIFICATIONS ══ -->
+<section class="section section-dark" id="certifications">
+  <div class="container">
+    <div class="section-tag">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid">
+
+      <div class="cert-card" onclick="openCert('assets/cert1.jpg', 'Java Full Stack Development')">
+        <div class="cert-icon"><i class="fa-brands fa-java"></i></div>
+        <div class="cert-info">
+          <h4>Java Full Stack Development</h4>
+          <p>A+ Grade — Professional Certification</p>
+        </div>
+        <div class="cert-action">
+          <span>View <i class="fa-solid fa-eye"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCert('assets/cert2.jpg', 'MS-CIT')">
+        <div class="cert-icon"><i class="fa-solid fa-laptop-code"></i></div>
+        <div class="cert-info">
+          <h4>MS-CIT</h4>
+          <p>83% — Government IT Certification</p>
+        </div>
+        <div class="cert-action">
+          <span>View <i class="fa-solid fa-eye"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCert('assets/cert3.jpg', 'MS Office using AI')">
+        <div class="cert-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="cert-info">
+          <h4>MS Office using AI</h4>
+          <p>Productivity &amp; Intelligence — Quantum Learnings</p>
+        </div>
+        <div class="cert-action">
+          <span>View <i class="fa-solid fa-eye"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCert('assets/cert4.jpg', 'Deloitte Data Analytics')">
+        <div class="cert-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <div class="cert-info">
+          <h4>Deloitte Data Analytics</h4>
+          <p>Job Simulation — Forage Platform</p>
+        </div>
+        <div class="cert-action">
+          <span>View <i class="fa-solid fa-eye"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCert('assets/cert5.jpg', 'Government Typing Certification')">
+        <div class="cert-icon"><i class="fa-solid fa-keyboard"></i></div>
+        <div class="cert-info">
+          <h4>Government Typing Certification</h4>
+          <p>English &amp; Marathi — 40 WPM Certified</p>
+        </div>
+        <div class="cert-action">
+          <span>View <i class="fa-solid fa-eye"></i></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CERTIFICATE MODAL ══ -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCert()"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div class="modal-img-wrap">
+      <img src="" alt="Certificate" id="modalImg" class="modal-img"/>
+    </div>
+    <a href="" download id="modalDownload" class="btn-download">
+      <i class="fa-solid fa-download"></i> Download Certificate
+    </a>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-tag">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p>I'm actively looking for opportunities where I can contribute, grow, and continue learning. Whether you have a question or just want to say hi — my inbox is always open!</p>
+        <div class="contact-items">
+          <a href="tel:+919594332865" class="contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <div><span>Phone</span><p>+91 9594332865</p></div>
+          </a>
+          <a href="mailto:thoratvedant693@gmail.com" class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div><span>Email</span><p>thoratvedant693@gmail.com</p></div>
+          </a>
+          <a href="https://www.linkedin.com/in/vedant-thorat-7b05592a9" target="_blank" class="contact-item">
+            <i class="fa-brands fa-linkedin"></i>
+            <div><span>LinkedIn</span><p>vedant-thorat-7b05592a9</p></div>
+          </a>
+          <a href="https://github.com/Vedant-1530" target="_blank" class="contact-item">
+            <i class="fa-brands fa-github"></i>
+            <div><span>GitHub</span><p>Vedant-1530</p></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Subject" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">
+            Send Message <i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <div class="form-success" id="formSuccess">✅ Message sent! I'll get back to you soon.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <p>Designed &amp; Built by <strong>Vedant Thorat</strong> &nbsp;·&nbsp; 2026</p>
+  <div class="footer-links">
+    <a href="https://github.com/Vedant-1530" target="_blank"><i class="fa-brands fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/vedant-thorat-7b05592a9" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="mailto:thoratvedant693@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
