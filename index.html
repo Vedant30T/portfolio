@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
   <title>Vedant Thorat — Portfolio</title>
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
@@ -17,7 +17,7 @@
 <!-- ══ NAVBAR ══ -->
 <nav class="navbar" id="navbar">
   <div class="nav-logo">VT</div>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="#hero">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -316,55 +316,68 @@
   <div class="container">
     <div class="section-tag">Let's Connect</div>
     <h2 class="section-title">Get In Touch</h2>
-    <div class="contact-grid">
-      <div class="contact-left">
-        <p>I'm actively looking for opportunities where I can contribute, grow, and continue learning. Whether you have a question or just want to say hi — my inbox is always open!</p>
-        <div class="contact-items">
-          <a href="tel:+919594332865" class="contact-item">
-            <i class="fa-solid fa-phone"></i>
-            <div><span>Phone</span><p>+91 9594332865</p></div>
-          </a>
-          <a href="mailto:thoratvedant693@gmail.com" class="contact-item">
-            <i class="fa-solid fa-envelope"></i>
-            <div><span>Email</span><p>thoratvedant693@gmail.com</p></div>
-          </a>
-          <a href="https://www.linkedin.com/in/vedant-thorat-7b05592a9" target="_blank" class="contact-item">
-            <i class="fa-brands fa-linkedin"></i>
-            <div><span>LinkedIn</span><p>vedant-thorat-7b05592a9</p></div>
-          </a>
-          <a href="https://github.com/Vedant-1530" target="_blank" class="contact-item">
-            <i class="fa-brands fa-github"></i>
-            <div><span>GitHub</span><p>Vedant-1530</p></div>
-          </a>
+
+    <div class="contact-intro">
+      <p>I'm actively looking for opportunities where I can contribute, grow, and continue learning. Whether you have a question, a project idea, or just want to say hi — feel free to reach out through any of the channels below!</p>
+    </div>
+
+    <!-- ══ CONTACT CARDS GRID ══ -->
+    <div class="contact-cards-grid">
+
+      <a href="tel:+919594332865" class="contact-big-card">
+        <div class="contact-big-icon">
+          <i class="fa-solid fa-phone"></i>
         </div>
-      </div>
-      <div class="contact-right">
-        <form class="contact-form" onsubmit="handleForm(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label>Name</label>
-              <input type="text" placeholder="Your Name" required />
-            </div>
-            <div class="form-group">
-              <label>Email</label>
-              <input type="email" placeholder="your@email.com" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Subject</label>
-            <input type="text" placeholder="Subject" required />
-          </div>
-          <div class="form-group">
-            <label>Message</label>
-            <textarea rows="5" placeholder="Write your message..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary full-width">
-            Send Message <i class="fa-solid fa-paper-plane"></i>
-          </button>
-          <div class="form-success" id="formSuccess">✅ Message sent! I'll get back to you soon.</div>
-        </form>
+        <div class="contact-big-info">
+          <span class="contact-big-label">Phone</span>
+          <p class="contact-big-value">+91 9594332865</p>
+          <span class="contact-big-action">Tap to Call <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="mailto:thoratvedant693@gmail.com" class="contact-big-card">
+        <div class="contact-big-icon">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="contact-big-info">
+          <span class="contact-big-label">Email</span>
+          <p class="contact-big-value">thoratvedant693@gmail.com</p>
+          <span class="contact-big-action">Send Email <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="https://www.linkedin.com/in/vedant-thorat-7b05592a9" target="_blank" class="contact-big-card">
+        <div class="contact-big-icon">
+          <i class="fa-brands fa-linkedin"></i>
+        </div>
+        <div class="contact-big-info">
+          <span class="contact-big-label">LinkedIn</span>
+          <p class="contact-big-value">vedant-thorat-7b05592a9</p>
+          <span class="contact-big-action">View Profile <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="https://github.com/Vedant-1530" target="_blank" class="contact-big-card">
+        <div class="contact-big-icon">
+          <i class="fa-brands fa-github"></i>
+        </div>
+        <div class="contact-big-info">
+          <span class="contact-big-label">GitHub</span>
+          <p class="contact-big-value">Vedant-1530</p>
+          <span class="contact-big-action">View Repos <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- ══ AVAILABILITY BADGE ══ -->
+    <div class="availability-wrap">
+      <div class="availability-badge">
+        <span class="avail-dot"></span>
+        <span>Available for Internships &amp; Full-Time Opportunities</span>
       </div>
     </div>
+
   </div>
 </section>
 
