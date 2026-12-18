@@ -816,9 +816,6 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 @keyframes shimmerBay{from{opacity:.2;transform:translateX(-8px)}to{opacity:1;transform:translateX(9px)}}
 .episode:not(.ep0){transform-origin:center;animation:stage17 .66s ease-out both}
 .ep1 .consoleIn,.ep6 .consoleIn{animation:monitorIn .8s ease-out both;transform-origin:center}
-.bootChip,.ep5>g,.ep9>g,.ep11>g:not(.confetti){animation:appear17 .6s ease-out both;transform-origin:center}
-.ep5>g:nth-child(2),.ep9>g:nth-of-type(2){animation-delay:.15s}
-.ep5>g:nth-child(3),.ep9>g:nth-of-type(3){animation-delay:.3s}
 .compile,.verifiedTick,.resultStep{animation:result17 5.5s ease-in-out infinite both;transform-origin:center}
 .compile{animation-delay:1.2s!important}
 .verifiedTick{animation-delay:1.5s!important}
@@ -838,10 +835,6 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #map[data-story=netpulse] #studio{--glow:#0b647f}
 #map[data-story=contact] #studio{--glow:#6958a2}
 #map.compact.stories:not([data-story=home]) #studio svg{max-height:calc(var(--art-height) - 25px);top:calc(var(--art-center) + 15px);width:102vw}
-#studio .ep9>g,#studio .ep11>g{animation:none}
-#studio .ep11>.applause18{animation:afterAward 7s infinite}
-#studio .ep11>.diploma18{animation:handOver 7s ease-in-out infinite}
-#studio .ep9>.booked18{animation:confirm18 6s infinite}
 .twinkle18,.equalizer{animation:glint18 1.6s infinite alternate}
 .chip18{animation:power18 6s infinite;transform-origin:center}
 .coreSpin{animation:circle18 15s linear infinite;transform-origin:center}
@@ -887,8 +880,140 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .win18{animation:win18 7s infinite}@keyframes win18{0%,68%,100%{opacity:0}72%,95%{opacity:1}}
 #studio .ep4 .pointAt{animation:chalk18 2.5s ease-in-out alternate infinite;transform-origin:0 68%}
 @keyframes chalk18{to{transform:rotate(13deg)}}
-#studio .ep5>g{animation:none}
-#studio .ep5>.select18{animation:pick18 6s infinite}
-#studio .ep11 .give18,#studio .ep11 .take18{transform-origin:0 0}
-#studio .ep11 .diploma18{transform-origin:center}
 #map.stories[data-story=home] #backBeach:focus-visible{outline:3px solid #fff}
+.bootChip{animation:appear17 .6s ease-out both;transform-origin:center}
+.nod19{transform-origin:center bottom;animation:nod19 2.4s ease-in-out infinite alternate}
+@keyframes nod19{to{transform:rotate(5deg)}}
+.arm19{transform-origin:10% 16%}
+.waveHi{animation:hi19 .8s infinite alternate;transform-origin:12% 50%}
+@keyframes hi19{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.labScan{animation:trace19 6s infinite}
+@keyframes trace19{0%,35%{opacity:0}36%{opacity:1;transform:none}59%{transform:translateY(85px)}67%,100%{opacity:0}}
+.hashOK{animation:result19 6s infinite}
+@keyframes result19{0%,61%,100%{opacity:0}67%,94%{opacity:1}}
+.bag19{animation:evidence19 6s infinite}
+@keyframes evidence19{0%,12%{transform:translate(-27px,-12px)}27%{transform:none}44%,91%{transform:translate(55px,7px)}94%,99%{opacity:0}0%,91%,100%{opacity:1}100%{transform:translate(-27px,-12px)}}
+.ep3 .point,.ep5 .point{transform-origin:8% 90%;animation:look19 1.9s ease-in-out infinite alternate}
+@keyframes look19{to{transform:rotate(-20deg)}}
+.tourBoy{animation:stops19 12s infinite}
+@keyframes stops19{0%,100%{opacity:0;transform:translateX(-100px)}9%,28%{opacity:1;transform:translateX(25px)}41%,59%{transform:translateX(222px)}72%,91%{opacity:1;transform:translateX(419px)}97%,99%{opacity:0;transform:translateX(582px)}}
+.strideL,.strideR{transform-origin:center top}
+.tourBoy .strideL,.tourBoy .strideR{animation:walk19 12s linear infinite}
+.tourBoy .strideR{animation-name:walkBack19}
+.queue19{animation:queue19 8s infinite}
+@keyframes queue19{0%,100%{opacity:0;transform:translateX(-108px)}20%,70%{opacity:1;transform:none}94%{opacity:0;transform:translateX(-108px)}}
+.guests19{animation:crowd19 8s infinite}
+@keyframes crowd19{0%,95%,100%{opacity:0;transform:translateX(104px)}22%,64%{opacity:1;transform:none}}
+.guests19 .strideL,.queue19 .strideL{animation:steps19 8s linear infinite}
+.guests19 .strideR,.queue19 .strideR{animation:stepsBack19 8s linear infinite}
+.ticket19{animation:ticket19 8s infinite}
+@keyframes ticket19{0%,31%,73%,100%{opacity:0}41%{opacity:1;transform:translateY(-54px)}56%,69%{opacity:1;transform:translate(-21px,17px)}}
+.book19{animation:book19 8s infinite}
+@keyframes book19{0%,39%,82%,100%{opacity:0}45%,74%{opacity:1}}
+.playX,.playO,.padX,.padO,.turnX,.turnO{animation-duration:7s;animation-iteration-count:infinite}
+.playX{animation-name:pressX}
+.playO{animation-name:pressO}
+.padX{animation-name:keyX}
+.padO{animation-name:keyO}
+.turnX{animation-name:activeX}
+.turnO{animation-name:activeO}
+@keyframes activeX{0%,7%,24%,33%,50%,59%{opacity:1}9%,22%,35%,48%,61%,100%{opacity:0}}
+@keyframes activeO{0%,8%,23%,34%,49%,100%{opacity:0}10%,21%,36%,47%{opacity:1}}
+@keyframes pressX{0%,10%,26%,36%,52%,62%,100%{transform:rotate(0)}5%,31%,57%{transform:rotate(15deg)}}
+@keyframes pressO{0%,13%,23%,39%,49%,100%{transform:rotate(0)}18%,44%{transform:rotate(15deg)}}
+@keyframes keyX{0%,10%,26%,36%,52%,62%,100%{transform:none}5%,31%,57%{transform:translateY(9px)}}
+@keyframes keyO{0%,13%,23%,39%,49%,100%{transform:none}18%,44%{transform:translateY(9px)}}
+.present19,.accept19,.scroll19,.applause19,.take,.handoff{animation-duration:8s;animation-iteration-count:infinite}
+.present19{animation-name:host19}
+.accept19{animation-name:grad19}
+.scroll19{animation-name:award19}
+.applause19{animation-name:party19}
+.take{animation-name:take19}
+.handoff{animation-name:release19}
+@keyframes host19{0%,10%,100%{transform:translateX(-62px)}32%,48%{transform:none}66%,93%{transform:translateX(-62px)}}
+@keyframes grad19{0%,10%,100%{transform:translateX(62px)}32%,48%{transform:none}66%,93%{transform:translateX(43px)}}
+@keyframes award19{0%,10%,100%{transform:translateX(-62px)}32%,48%{transform:none}66%,93%{transform:translateX(43px)}0%,92%,100%{opacity:1}96%,98%{opacity:0}}
+@keyframes take19{0%,12%,99%,100%{transform:rotate(51deg)}31%,93%{transform:none}}
+@keyframes release19{0%,48%,100%{transform:none}62%,93%{transform:rotate(57deg)}}
+@keyframes party19{0%,55%,100%{opacity:0}62%,91%{opacity:1}}
+.mail19{animation:deliver19 7s linear infinite}
+@keyframes deliver19{0%,10%,64%,100%{opacity:0}15%,56%{opacity:1}10%{transform:none}21%{transform:translate(58px,-96px)}32%{transform:translate(121px,-153px)}43%{transform:translate(199px,-170px)}54%{transform:translate(276px,-143px)}63%,100%{transform:translate(326px,-66px)}}
+.hello19{animation:hello19 7s infinite}
+.reply19{animation:result19 7s infinite}
+@keyframes hello19{0%,60%,100%{opacity:0}7%,52%{opacity:1}}
+.quiet .turnX,.quiet .turnO,.quiet .gallery1+.pick1{display:none}
+.quiet .tourBoy{transform:translateX(222px)}
+.gallery0{transform-origin:center;animation:gallery0 12s infinite}@keyframes gallery0{0%,5%,32%,100%{transform:none}9%,28%{transform:translateY(-11px) scale(1.055)}}
+.pick0{transform-origin:center;animation:pick0 12s infinite}@keyframes pick0{0%,5%,32%,100%{opacity:0}9%,28%{opacity:1}}
+.gallery1{transform-origin:center;animation:gallery1 12s infinite}@keyframes gallery1{0%,36%,63%,100%{transform:none}40%,59%{transform:translateY(-11px) scale(1.055)}}
+.pick1{transform-origin:center;animation:pick1 12s infinite}@keyframes pick1{0%,36%,63%,100%{opacity:0}40%,59%{opacity:1}}
+.gallery2{transform-origin:center;animation:gallery2 12s infinite}@keyframes gallery2{0%,67%,94%,100%{transform:none}71%,90%{transform:translateY(-11px) scale(1.055)}}
+.pick2{transform-origin:center;animation:pick2 12s infinite}@keyframes pick2{0%,67%,94%,100%{opacity:0}71%,90%{opacity:1}}
+@keyframes walk19{
+0%,9%{transform:none}
+1.125%{transform:rotate(22deg)}
+3.375%{transform:rotate(-22deg)}
+5.625%{transform:rotate(22deg)}
+7.875%{transform:rotate(-22deg)}
+28%,41%{transform:none}
+29.625%{transform:rotate(22deg)}
+32.875%{transform:rotate(-22deg)}
+36.125%{transform:rotate(22deg)}
+39.375%{transform:rotate(-22deg)}
+59%,72%{transform:none}
+60.625%{transform:rotate(22deg)}
+63.875%{transform:rotate(-22deg)}
+67.125%{transform:rotate(22deg)}
+70.375%{transform:rotate(-22deg)}
+91%,97%{transform:none}
+91.75%{transform:rotate(22deg)}
+93.25%{transform:rotate(-22deg)}
+94.75%{transform:rotate(22deg)}
+96.25%{transform:rotate(-22deg)}
+}
+@keyframes walkBack19{
+0%,9%{transform:none}
+1.125%{transform:rotate(-22deg)}
+3.375%{transform:rotate(22deg)}
+5.625%{transform:rotate(-22deg)}
+7.875%{transform:rotate(22deg)}
+28%,41%{transform:none}
+29.625%{transform:rotate(-22deg)}
+32.875%{transform:rotate(22deg)}
+36.125%{transform:rotate(-22deg)}
+39.375%{transform:rotate(22deg)}
+59%,72%{transform:none}
+60.625%{transform:rotate(-22deg)}
+63.875%{transform:rotate(22deg)}
+67.125%{transform:rotate(-22deg)}
+70.375%{transform:rotate(22deg)}
+91%,97%{transform:none}
+91.75%{transform:rotate(-22deg)}
+93.25%{transform:rotate(22deg)}
+94.75%{transform:rotate(-22deg)}
+96.25%{transform:rotate(22deg)}
+}
+@keyframes steps19{
+0%,20%{transform:none}
+2.5%{transform:rotate(22deg)}
+7.5%{transform:rotate(-22deg)}
+12.5%{transform:rotate(22deg)}
+17.5%{transform:rotate(-22deg)}
+67%,94%{transform:none}
+70.375%{transform:rotate(22deg)}
+77.125%{transform:rotate(-22deg)}
+83.875%{transform:rotate(22deg)}
+90.625%{transform:rotate(-22deg)}
+}
+@keyframes stepsBack19{
+0%,20%{transform:none}
+2.5%{transform:rotate(-22deg)}
+7.5%{transform:rotate(22deg)}
+12.5%{transform:rotate(-22deg)}
+17.5%{transform:rotate(22deg)}
+67%,94%{transform:none}
+70.375%{transform:rotate(-22deg)}
+77.125%{transform:rotate(22deg)}
+83.875%{transform:rotate(-22deg)}
+90.625%{transform:rotate(22deg)}
+}

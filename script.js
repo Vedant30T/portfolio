@@ -124,6 +124,31 @@ function storyArt(i){
  const planet=(x,y,r,c)=>dot(x,y,r,c)+oval(x,y,r*1.45,r*.18,'#ffffff52');
  const room=(c)=>box(56,45,608,327,c,30)+box(56,335,608,42,'#0c1737',10)+line('M65 335H655','#92e2fd',3);
 
+ // Local origin at the shoes. Mirror the figure, leaving labels readable.
+ function cast(x,y,k,dir,role,color,action='',woman=false){
+  const hair='#201b35',skin=woman?'#ffba8b':'#ffc695',gold='#ffcf66',off=role==='police',grad=role==='graduate',lab=role==='lab';
+  const suit=off?'#294473':lab?'#e9f6ff':color;
+  const hat=off?'<path d="M-35 -178L-42 -193L0 -206L42 -191L32 -174Z" fill="#15284e"/>'+box(-31,-181,76,8,'#101c39',4)+dot(9,-191,7,gold):
+    grad?'<path d="M-55 -184L0 -206L55 -184L0 -164Z" fill="#111a33" stroke="#efbe59" stroke-width="3"/>'+line('M-44 -182v47',gold,3)+dot(-44,-135,5,gold):'';
+  const head=(woman?dot(-29,-161,19,hair)+box(-35,-164,54,62,hair,18):'')+dot(0,-151,33,hair)+dot(6,-147,29,skin)+dot(-20,-147,7,skin)+
+   '<path fill="#201b35" d="M-28 -143Q-42 -179 -8 -184Q26 -192 36 -159Q20 -158 9 -168Q-5 -155 -17 -158L-18 -140Z"/>'+
+   dot(5,-146,3.2,hair)+dot(25,-146,3.2,hair)+line('M10 -135q6 6 13 -1','#9c433a',2.7)+
+   (lab||role==='boy'?ring(4,-146,9,hair,2.5)+ring(26,-146,9,hair,2.5)+line('M13 -146h4M-5 -146l-14 -3',hair,2):'')+hat;
+  const legs=[-1,1].map((side,n)=>move(n?'strideR':'strideL',line('M'+12*side+' -56l'+5*side+' 49','#152342',17)+line('M'+(17*side-6)+' -5h19',paper,10))).join('');
+  const collar=off?box(-26,-74,52,7,hair)+box(-6,-75,13,9,gold,2)+label(12,-92,'★',17,gold):
+    lab?'<path d="M-14 -117L1 -77L16 -117Z" fill="#1680a3"/>'+box(-19,-91,15,19,'#5ea6cf',2)+line('M-16 -79h9',paper,3):
+    grad?line('M-21 -112L0 -79L21 -112',gold,6):line('M-12 -114Q0 -95 12 -114','#ffffffa6',5);
+  const extended=['handoff','take','offer'].includes(action);
+  const arm=action==='point'?'M23 -101L48 -117L62 -151':extended?'M23 -101L46 -86L76 -99':
+    action==='waveHi'?'M23 -101L49 -78L57 -134':'M23 -101L43 -77L52 -57';
+  const hand=action==='point'?[62,-151]:extended?[76,-99]:action==='waveHi'?[57,-134]:[52,-57];
+  return atXY(x,y,'<g transform="scale('+dir+' 1)">'+oval(0,0,49,7,'#09132a55')+legs+
+    line('M-22 -102L-36 -75L-24 -57',suit,17)+dot(-24,-57,9,skin)+box(-28,-118,57,66,suit,13)+collar+
+    move('nod19',head,x*.023)+move('arm19 '+action,line(arm,suit,18)+dot(...hand,9,skin))+'</g>',k);
+ }
+ const ribbon=(x,y,w,text,c)=>box(x-w/2,y-24,w,42,c,20)+label(x,y+4,text,19,ink);
+ const bulbs=many(13,j=>move('twinkle18',dot(83+j*46,54+Math.sin(j*Math.PI/12)*28,5,'#ffdd88'),j*.47));
+ const flags=line('M70 52Q360 112 650 52','#f7d791',2)+bulbs;
  let art='';
  switch(i){
  case 0:{
@@ -166,9 +191,15 @@ function storyArt(i){
    move('loadFirst',box(243,381,234,46,'#85efd2',22)+label(360,412,'✓  Published',22,ink),-2.2);break;
  }
  case 3:{
-  art=room('#143a49')+many(3,j=>atXY(105+181*j,109+j%2*111,box(-7,-7,147,118,'#ffeac0',3)+box(0,0,133,76,'#347589')+label(66,57,['01','02','03'][j],40)+dot(66,0,7,'#ff745b')))+line('M171 109L352 220L533 109','#fc7b66',4)+
-    move('detect18',dot(176,156,61,'#052443')+many(9,j=>'<path d="M'+(142+j*4)+' 176q-14 -'+(73-j*4)+' '+(40-j*3)+' -'+(55-j*4)+'t'+(25-j*2)+' 56" fill="none" stroke="#81ffee" stroke-width="2"/>')+ring(176,156,63,'#d8f8ff',10)+line('M222 202l58 63','#ffc670',20))+
-    box(127,351,466,53,ink,12)+label(360,386,'Evidence review',24,a)+move('scanDown',box(72,87,575,3,'#96ffcd'));break;
+  const print=many(7,j=>'<path d="M'+(273+j*5)+' 186q-14 -'+(100-j*7)+' '+(38-j*3)+' -'+(74-j*5)+'t'+(30-j*3)+' 73" fill="none" stroke="#81ffee" stroke-width="2.5"/>');
+  art=room('#183554')+pane(159,49,417,176)+label(367,86,'DIGITAL FORENSICS',21,a)+print+
+    box(384,111,147,81,'#193e50')+label(456,140,'SHA-256',19,paper)+move('hashOK',label(456,173,'✓ Match',21,'#8ef8c5'))+
+    move('labScan',box(235,105,133,3,'#fff088'))+
+    cast(115,383,1.24,1,'police',ink,'offer')+cast(293,389,.99,-1,'lab',ink,'offer')+cast(582,391,1.1,-1,'lab',ink,'point',true)+
+    box(185,298,344,20,'#92b8cf')+box(199,318,316,74,'#0b2037')+ribbon(357,358,282,'Evidence intake','#aae9ed')+
+    move('bag19',box(174,222,51,67,'#c2faff',5)+box(179,228,41,6,'#f37769')+box(187,239,25,42,ink,4)+box(190,243,19,29,'#5497bd',2)+dot(199,277,2,paper))+
+    box(366,242,118,57,'#477093')+dot(425,269,9,'#98f2ff')+box(355,292,140,7,'#d5e9ff')+
+    label(111,425,'Police',19)+label(420,425,'Digital forensic analysts',19);break;
  }
  case 4:{
   art=room('#87523c')+box(139,59,490,225,'#ffd794',9)+box(148,68,472,206,'#123e3b')+
@@ -178,9 +209,14 @@ function storyArt(i){
    rear(245,420,0)+rear(407,420,1)+rear(569,420,3)+move('ask18',line('M593 371l19 -23 11 -46','#ffbb83',13)+dot(623,300,10,'#ffbb83'));break;
  }
  case 5:{
-  art=stars+oval(360,374,280,41,'#0b183b')+box(154,318,412,63,'#634fa3',24)+box(164,321,392,16,'#c9a7ff')+
-   many(3,j=>atXY(86+j*185,96+j%2*40,move('deck18',pane(0,0,170,194)+box(10,12,150,108,palette[j],10)+label(85,86,['↯','AI','★'][j],51,ink)+label(85,160,['NetPulse','Evidence','Evenzaa'][j],21),j*2)))+
-   move('select18',line('M148 378l16 15 26 -31','#94ffbc',7));break;
+  const icons=[line('M-47 0h19l10 -25 20 51 14 -39 9 13h22',ink,6),
+   '<path d="M-30 -25L0 -35L30 -25V0Q29 22 0 35Q-30 22 -30 0Z" fill="#22365a"/>'+line('M-14 0l10 9 17 -19',paper,5),
+   box(-32,-30,64,60,ink)+box(-26,-11,52,35,paper)+label(0,18,'★',29,'#df8251')];
+  art=stars+box(47,262,626,12,'#987cbe')+oval(360,413,306,23,'#100e2e')+
+   many(3,j=>atXY(74+j*197,75,move('gallery'+j,pane(0,0,178,176)+box(9,10,160,102,palette[j],10)+atXY(89,62,icons[j])+label(89,149,['NetPulse','AI Evidence','Evenzaa'][j],23))))+
+   move('tourBoy',cast(73,410,.99,1,'boy','#4e9bec','point'))+
+   many(3,j=>atXY(163+j*197,47,move('pick'+j,dot(0,0,18,'#7effca')+line('M-8 0l6 6 10 -12',ink,4))));
+  break;
  }
  case 6:{
   art=stars+many(2,j=>atXY(109+j*502,217,box(-48,-93,96,184,ink)+many(4,k=>box(-40,-82+42*k,80,36,'#315681')+move('litNode',dot(-26,-64+k*42,5,'#7effc2'),k*.5)+line('M-10 '+(-64+k*42)+'h37','#94bccf',4))))+
@@ -217,36 +253,45 @@ function storyArt(i){
   break;
  }
  case 9:{
-  art=room('#773b50')+box(95,92,530,213,'#ffdb97')+many(9,j=>box(80+j*62,64,62,77,j%2?'#fff4ca':'#ee755c',20))+
-   label(360,191,'QuickEvent Hub',33,ink)+many(3,j=>atXY(135+j*157,228,move('rent18',box(0,0,130,81,'#fff8e2')+label(65,50,['Tent','Lights','Seats'][j],23,ink)+dot(114,12,10,'#0e9685'),-j*.55)))+
-   move('booked18',box(228,346,264,64,'#93ffcf',27)+label(360,388,'✓  Booked',29,ink))+
-   many(3,j=>atXY(91+j*32,295-j%2*38,move('hoverPanel',line('M0 0l8 89',paper,2)+dot(0,0,20,palette[j]),j*.67)));break;
+  art=stars+flags+box(154,110,410,222,'#ffdc9c')+many(9,j=>box(140+j*49,101,49,51,j%2?'#fff0c9':'#ef7259',14))+
+   label(360,185,'QuickEvent Hub',27,ink)+box(165,227,387,84,'#653649')+
+   cast(360,333,.53,1,'vendor','#fc8268','waveHi',true)+box(138,286,445,77,'#aa5053')+
+   many(3,j=>box(169+j*129,193,124,30,'#ffe8b6')+label(231+j*129,214,['Tent','Lights','Seats'][j],17,ink))+
+   cast(94,367,.83,1,'boy','#3c92c4','waveHi')+cast(617,373,.92,-1,'guest','#ef819b','',true)+
+   move('queue19',cast(190,427,.78,1,'guest','#82dbbe','',true)+cast(290,433,.82,1,'boy','#ff885e','offer'))+
+   move('ticket19',box(339,323,47,29,'#fff7b7',3)+label(362,345,'✓',21,ink))+
+   move('guests19',cast(466,425,.86,1,'guest','#a38af2','waveHi',true)+cast(556,426,.71,1,'boy','#ffc24e'))+
+   move('book19',ribbon(471,257,145,'✓ Booked','#84f4c7'));break;
  }
  case 10:{
   const cells=[0,1,4,2,8];
-  art=stars+pane(207,55,306,306)+line('M310 68V347M410 68V347M221 157H499M221 257H499','#6083ad',4)+
-   cells.map((n,j)=>atXY(260+n%3*100,107+Math.floor(n/3)*100,move('turn'+j,j%2?ring(0,0,27,'#ffa891',10):line('M-23 -23L23 23M23 -23L-23 23','#7bfad0',10)))).join('')+
-   move('win18',line('M218 65L502 349','#ffdd7b',7)+label(360,416,'X wins!',31,'#ffe490')+celebrate)+
-   atXY(115,245,move('float18',dot(0,0,52,'#203657')+label(0,18,'X',49,a)))+atXY(604,245,move('float18',dot(0,0,52,'#203657')+label(0,18,'O',49,'#ffa891'),1));break;
+  art=stars+pane(218,65,284,284)+line('M313 76V338M407 76V338M230 160H490M230 254H490','#648aab',4)+
+   cells.map((n,j)=>atXY(266+n%3*94,113+Math.floor(n/3)*94,move('turn'+j,j%2?ring(0,0,25,'#ffa891',10):line('M-21 -21L21 21M21 -21L-21 21','#7bfad0',10)))).join('')+
+   cast(106,375,1.13,1,'boy','#159e9a','playX')+cast(614,375,1.13,-1,'player','#e57865','playO',true)+
+   many(2,j=>atXY(j?548:172,319,box(-26,0,52,35,ink)+move(j?'padO':'padX',box(-24,-12,48,29,j?'#ffab81':'#7df9ca')+label(0,10,j?'O':'X',21,ink))))+
+   move('turnX',ribbon(112,106,137,'X turn','#7bfad0'))+move('turnO',ribbon(606,106,137,'O turn','#ffa891'))+
+   move('win18',line('M230 77L490 337','#ffdd7b',6)+ribbon(360,404,161,'X wins!','#ffe490')+celebrate);break;
  }
  case 11:{
-  const guest=(x,side,shade,graduate)=>atXY(x,386,
-    '<g transform="scale('+side+' 1)">'+line('M-11 -82L-19 -4M14 -82L23 -4',ink,22)+line('M-24 -4h17M19 -4h20',paper,9)+
-    box(-37,-173,76,109,shade,16)+line('M-28 -154l-18 39 13 33',shade,21)+dot(-33,-79,10,'#ffbc84')+
-    dot(0,-202,39,'#211c34')+dot(8,-197,32,'#ffc591')+dot(22,-200,4,ink)+line('M20 -184q6 5 12 -2','#843d2d',3)+
-    (graduate?'<path d="M-57 -235L0 -259L57 -235L0 -214Z" fill="#111c43" stroke="#ffda82" stroke-width="3"/>'+line('M-45 -232v47','#ffda82',4)+dot(-45,-182,6,'#ffd365'):line('M-9 -165L0 -131L11 -165',paper,6))+
-    move(graduate?'take18':'give18',line('M26 -148L61 -115L103 -128',shade,22)+dot(107,-128,12,'#ffbc84'))+'</g>');
-  art=stars+box(85,390,550,23,'#c78556')+box(112,414,496,12,'#754545')+
-    many(2,j=>atXY(84+j*553,42,box(0,0,28,346,'#632d51')+box(-7,0,42,24,'#f7bc72')+box(-9,314,46,23,'#f7bc72')))+
-    label(360,84,'Award ceremony',30,'#ffe4a3')+guest(190,1,'#346a9f',false)+guest(530,-1,'#353264',true)+
-    move('diploma18',box(299,203,122,87,'#ffda82',4)+box(304,208,112,77,paper,3)+label(360,232,'Certificate',16,ink)+line('M321 244h78M321 254h49','#8aa7ba',3)+dot(390,268,10,'#eda742'))+move('applause18',celebrate);break;
+  const scroll=box(278,209,164,104,'#df9f41',6)+box(282,213,156,96,'#fff6d8',3)+box(288,219,144,84,'#eac67d',2)+box(290,221,140,80,'#fffbee',2)+label(360,248,'Certificate',21,ink)+
+    line('M309 261h102M309 273h62','#81a1ba',3)+line('M306 291l9 -8 -3 9 20 -5',ink,2)+dot(401,284,12,'#ffb52e')+label(401,289,'★',14,ink);
+  art=stars+many(2,j=>atXY(j?648:72,36,'<path d="M0 0L'+(j?-280:280)+' 355H0Z" fill="#ffdfa717"/>'+box(-14,0,28,352,'#842e54')+box(-18,22,36,13,'#ffdc8d')))+
+   flags+label(360,122,'Award ceremony',29,'#ffdc88')+box(58,369,604,28,'#a95849')+box(43,396,634,23,'#edaf61')+
+   move('present19',cast(194,371,1.1,1,'host','#316999','handoff',true))+
+   move('accept19',cast(526,371,1.1,-1,'graduate','#353568','take'))+
+   move('scroll19',scroll)+move('applause19',celebrate+many(5,j=>atXY(376+j*45,154+j%2*21,move('twinkle18',label(0,0,'✦',25,'#ffdf7b'),j*.4))));
+  break;
  }
  case 12:{
-  art=stars+planet(514,119,54,'#ffbc86')+many(14,j=>box(54+j*44,368-(j*77%96),40,120,'#10203b')+box(63+j*44,385-(j*77%96),9,10,'#ffd287'))+
-    '<path d="M145 271Q280 -30 562 237" fill="none" stroke="#beeaff" stroke-width="3" stroke-dasharray="6 10"/>'+
-    box(92,236,120,77,paper)+line('M97 243l55 40 55 -40','#f28161',6)+
-    move('post18','<path d="M121 239L192 208L158 272L149 245Z" fill="#ffda81"/><path d="M149 245L192 208L157 250Z" fill="#ed7856"/>')+
-    box(516,232,120,98,'#398acc',26)+box(530,253,92,12,ink)+label(576,308,'@',37)+move('delivered18',dot(610,226,26,'#86ffc5')+line('M599 224l9 10 15 -19',ink,6));break;
+  const mail=box(-31,-20,62,40,paper,5)+line('M-29 -16L0 4L29 -16','#ee745b',4);
+  art=stars+planet(517,108,45,'#ffbd91')+many(16,j=>box(35+j*42,373-(j*37%96),38,120,'#111a3a')+box(44+j*42,387-(j*37%96),8,10,'#ffce79'))+
+   '<path d="M225 301Q366 13 546 210" fill="none" stroke="#b6ecff" stroke-width="3" stroke-dasharray="5 9"/>'+
+   cast(142,410,1.13,1,'boy','#418bf3','waveHi')+box(49,326,273,15,'#a96854')+box(64,341,15,71,ink)+box(295,341,15,71,ink)+
+   box(156,262,131,64,'#506caa')+label(222,305,'@',32)+box(144,321,153,7,'#bce6ff')+
+   pane(477,159,148,228)+box(489,183,124,178,'#bce5f4')+box(532,168,38,6,'#7f9bcd')+dot(550,373,6,paper)+
+   move('mail19',atXY(225,301,mail))+move('hello19',box(81,94,192,57,paper,22)+label(177,131,'Hello, Vedant!',22,ink))+
+   move('reply19',dot(551,244,32,'#178a81')+line('M535 243l12 13 19 -25',paper,6)+label(551,307,'Delivered',20,ink)+box(278,80,169,58,'#93f3ce',23)+label(362,117,'Let’s talk!',22,ink));
+  break;
  }
  }
  return `<svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

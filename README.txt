@@ -1,4 +1,4 @@
-Vedant Atlas v18
+Vedant Atlas v19
 Extract the ZIP and open portfolio/index.html or publish the contents of portfolio together.
 
 The beach tour opens at the portrait. Select the wooden Story mode sign to watch illustrated scenes. Scroll, swipe or use the arrows to change sections. Select the wooden Switch theme sign to keep your current stop and return to the islands. Select the brand to return home. D switches modes, Escape exits a scene. Map and List provide direct navigation.
