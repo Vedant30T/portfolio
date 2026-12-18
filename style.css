@@ -332,3 +332,13 @@ body:has(.modal-overlay:not([hidden])) #reader{overflow:hidden}
 #map .detail.d-netpulse i:first-child{top:32%}
 #map #islands button .detail.d-home i {animation-delay:-.55s}
 @media(max-width:395px){#dock{left:39%}#motion{right:2%}}
+
+/* Keep vertical gestures on the tour under pointer control, including the portrait. */
+#map:not(.free) #islands button, #map:not(.free) #water {touch-action:pinch-zoom}
+#map:not(.free) #card.scrollable {touch-action:pan-y pinch-zoom}
+#map {overscroll-behavior:none}
+@media (pointer:coarse) {
+ #map #islands button {contain:layout style}
+ #map:not(.free) #islands button:not(.current) {pointer-events:none}
+ #map #islands button,#map #card {user-select:none;-webkit-user-select:none}
+}

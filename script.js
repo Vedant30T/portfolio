@@ -116,7 +116,7 @@ function view(i,overview=free) {
 }
 function flight(from,to,t){
  const middle=4*t*(1-t);
- const u=Math.exp(mix(Math.log(from.u),Math.log(to.u),t))*(1-.21*middle);
+ const u=Math.exp(mix(Math.log(from.u),Math.log(to.u),t))*(1-(small ? .09 : .19)*middle);
  const x=w/2-mix((w/2-from.x)/from.u,(w/2-to.x)/to.u,t)*u;
  const y=h/2-mix((h/2-from.y)/from.u,(h/2-to.y)/to.u,t)*u;
  return {x,y,u};
@@ -124,42 +124,53 @@ function flight(from,to,t){
 const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const smooth=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
 const num=i=>String(i+1).padStart(2,"0");
+const wrap=i=>(i+places.length)%places.length;
+let pending=0;
 function finish(){
  cancelAnimationFrame(frame);
  if(anim)setStop(anim.to);
  anim=null;travel=0;cam=view(at);paint();
+ const step=pending;pending=0;
+ if(step&&!free&&!reading)go(at+step);
 }
-function transition(k,from=cam,overview=false){
+function transition(k,from=cam,overview=false,start=0,speed=0,back=false){
  cancelAnimationFrame(frame);
+ pending=0;anim=null;
  if(!full||!from){setStop(k);finish();return}
- const duration=overview?880:Math.abs(k-at)>1?980:830;
- anim={startFade:travel,from,to:k,elapsed:0,previous:performance.now(),duration,overview};
+ const distance=Math.min(Math.abs(k-at),places.length-Math.abs(k-at));
+ const duration=back?260:overview?680:distance>1?820:start?
+   clip(620*(1-start)-speed*85,290,590):small?650:740;
+ anim={from,origin:at,to:k,elapsed:0,previous:performance.now(),duration,overview,
+   start,back,fade:travel,target:view(k),slope:clip(speed*duration/1000/(1-start),0,2.25)};
  frame=requestAnimationFrame(tick);
 }
 function go(i,direct=false){
  if(reading)closeReader();
- const k=(i+places.length)%places.length;
+ const k=wrap(i);
  if(free){toggleMap(false,k);return}
  if(anim&&anim.to===k)return;
  if(!anim&&at===k&&!direct)return;
- transition(k);
+ transition(k,cam,false,0,0,!!anim&&at===k);
 }
 function tick(now){
  if(!anim)return;
  const a=anim;
- // Cap a delayed frame so a busy tab cannot swallow the whole journey.
- a.elapsed+=clip(now-a.previous,0,34);a.previous=now;
+ a.elapsed+=clip(now-a.previous,0,42);a.previous=now;
  const t=clip(a.elapsed/a.duration);
- if(t>=.5)setStop(a.to);
- travel=a.overview?(free?1:1-smooth(t)):Math.max(a.startFade*(1-t),Math.sin(Math.PI*t));
  if(t>=1){finish();return}
- cam=flight(a.from,view(a.to),smooth(t));paint();
+ // Continue the same path at the release velocity, easing to rest.
+ const p=a.start+(1-a.start)*(smooth(t)+a.slope*t*(1-t)*(1-t));
+ if(p>=.5)setStop(a.to);
+ // Blend in the newly measured card height without a jump at the midpoint.
+ const end=p<.5?a.target:lerpView(a.target,view(a.to),smooth(2*p-1));
+ travel=a.overview?(free?1:1-smooth(t)):a.back?a.fade*(1-smooth(t)):Math.sin(Math.PI*p);
+ cam=flight(a.from,end,p);paint();
  frame=requestAnimationFrame(tick);
 }
 places.forEach(({id,name,file},i)=>{
  const b=document.createElement("button"),m=document.createElement("button");
  b.setAttribute("aria-label",name);b.className=i===0?"me":"";
- const img=new Image();img.alt="";img.src=asset(file);img.draggable=false;
+ const img=new Image();img.alt="";img.decoding="async";img.src=asset(file);img.draggable=false;
  const layer=document.createElement("div");layer.className="detail d-"+id;
  layer.setAttribute("aria-hidden","true");
  layer.innerHTML=id==="development"?'<b>const app =</b><b>  build();</b><b>app.run();</b>':'<i></i><i></i><i></i>';
@@ -184,13 +195,14 @@ function setStop(k){
  $("advance").textContent=k===last?"Home ↗":k===0?"Start tour →":"Next →";
  $("counter").textContent=num(k)+" / "+places.length;
  marks.forEach((m,j)=>m.setAttribute('aria-current',String(k===j)));
- cardHeight=$("card").offsetHeight; $("card").classList.toggle("scrollable",$("card").scrollHeight>cardHeight);
+ cardHeight=$("card").offsetHeight; $("card").classList.toggle("scrollable",card.scrollHeight>card.clientHeight+1);
  try{history.replaceState(null,"","#"+id)}catch{}
 }
 function layout(){
+ drag=null;pending=0;if(anim)finish();travel=0;
  w=map.clientWidth;h=map.clientHeight;small=narrow.matches&&!landscape.matches;
  base=Math.max(16,Math.min((w-24)/8.65,(h-144)/7.2));
- cardHeight=card.offsetHeight;card.classList.toggle("scrollable",card.scrollHeight>cardHeight);
+ cardHeight=card.offsetHeight;card.classList.toggle("scrollable",card.scrollHeight>card.clientHeight+1);
  if(!free){scale=1;dx=dy=0}
  cam=view(at);paint();
 }
@@ -211,9 +223,10 @@ const borders=places.map(({x,y},j)=>[0,1,2].map(q=>{
  shape.closePath();return shape;
 }));
 // Draw the route and coastlines once. Move this single layer with the islands.
-const density=210;
+const density=narrow.matches||landscape.matches?144:210;
 function bake(){
  canvas.width=9*density;canvas.height=7.2*density;
+ canvas.style.width=canvas.width+"px";canvas.style.height=canvas.height+"px";
  ctx.setTransform(density,0,0,density,4.8*density,3.6*density);
  ctx.lineWidth=.004;ctx.strokeStyle="#3581979a";ctx.setLineDash([.013,.018]);
  ctx.stroke(routePath);ctx.setLineDash([]);
@@ -237,36 +250,43 @@ function paint(){
   if(!visible)return;
   button.style.transform="translate3d("+(sx-200)+"px,"+(sy-200)+"px,0) scale("+(u/400)+")";
   const label=button.lastChild;
-  label.hidden=!free||!!anim;
+  if(label.hidden!==(!free||!!anim))label.hidden=!free||!!anim;
   if(!label.hidden){
    const text=u<92?num(j):a.name;
    if(label.textContent!==text)label.textContent=text;
    label.style.transform="translateX(-50%) scale("+(400/u)+")";
   }
-  button.tabIndex=free||j===at?0:-1;
+  const tab=free||j===at?0:-1;if(button.tabIndex!==tab)button.tabIndex=tab;
  });
 }
 function render(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{if(!anim)cam=view(at);paint()})}}
 function toggleMap(value,k=at){
+ pending=0;drag=null;
  const from=cam;free=value;map.classList.toggle("free",value);
  ["card","dock","rail"].forEach(id=>$(id).hidden=value);
  $("resume").hidden=$("zoom").hidden=!value;
  $("overview").textContent=value?"Tour":"Map";
  $("tip").textContent=value?"Drag to explore · Select an island":"Scroll to travel · Select an island";
  dx=dy=0;scale=1;
- if(!free){setStop(k);cardHeight=card.offsetHeight;card.style.opacity=0}
+ if(!free){setStop(k);cardHeight=card.offsetHeight;card.classList.toggle("scrollable",card.scrollHeight>card.clientHeight+1);card.style.opacity=0}
  transition(k,from,true);
 }
 function pan(x,y){
  dx=clip(x,-base*scale*3,base*scale*3);dy=clip(y,-base*scale*3,base*scale*3);render();
 }
+map.addEventListener("click",e=>{
+ if(skipClick&&e.detail){e.preventDefault();e.stopPropagation();skipClick=false}
+},true);
 map.addEventListener("pointerdown",e=>{
+ if(e.isPrimary===false||reading)return;
  skipClick=false;
  if(free&&anim)finish();
  if(!free){
-   if(e.pointerType==="mouse"||anim||e.target.closest(".mast,#rail,#dock,.actions"))return;
-   if(e.target.closest("#card")&&$("card").scrollHeight>$("card").clientHeight+1)return;
-   drag={tour:true,x:e.clientX,y:e.clientY,id:e.pointerId,from:cam};return
+   if(e.pointerType==="mouse"||e.target.closest(".mast,#rail,#dock"))return;
+   if(e.target.closest("#card")&&card.scrollHeight>card.clientHeight+1)return;
+   drag={tour:true,x:e.clientX,y:e.clientY,id:e.pointerId,from:cam,
+     busy:anim,prev:e.clientY,time:performance.now(),speed:0,amount:0,dir:0};
+   return
  }
  if(e.target!==map&&!e.target.closest("#water,#islands"))return;
  drag={x:e.clientX,y:e.clientY,a:dx,b:dy,id:e.pointerId};
@@ -275,25 +295,41 @@ window.addEventListener("pointermove",e=>{
  if(!drag||drag.id!==e.pointerId)return;
  const x=e.clientX-drag.x,y=e.clientY-drag.y;
  if(drag.tour){
-  if(Math.abs(y)>9)skipClick=true;
-  if(full&&Math.abs(y)>Math.abs(x)){
-    const amount=Math.min(.44,Math.abs(y)/Math.max(h*.72,200));
-    const dest=clip(at-Math.sign(y),0,last);
-    if(dest!==at){cam=flight(drag.from,view(dest),amount);travel=Math.sin(Math.PI*amount);if(!scheduled){scheduled=true;requestAnimationFrame(paint)}}
-  }
+  if(Math.abs(y)>8)skipClick=true;
+  if(drag.busy||!full||(!drag.dir&&Math.abs(y)<=Math.abs(x)))return;
+  const now=performance.now(),span=Math.max(280,h*.83);
+  const v=(drag.prev-e.clientY)*1000/span/Math.max(8,now-drag.time);
+  drag.speed=.38*drag.speed+.62*v;drag.prev=e.clientY;drag.time=now;
+  drag.dir=-Math.sign(y);
+  drag.amount=.48*Math.tanh(Math.abs(y)/(.48*span));
+  cam=flight(drag.from,view(wrap(at+drag.dir)),drag.amount);
+  travel=Math.sin(Math.PI*drag.amount);
+  if(!scheduled){scheduled=true;requestAnimationFrame(paint)}
   return
  }
  if(Math.hypot(x,y)>5){skipClick=true;pan(drag.a+x,drag.b+y)}
-});
+},{passive:true});
 window.addEventListener("pointerup",e=>{
  if(!drag||drag.id!==e.pointerId)return;
  const d=drag;drag=null;
- const y=d.y-e.clientY;
- if(d.tour&&Math.abs(y)>32&&Math.abs(y)>Math.abs(e.clientX-d.x)){
-  skipClick=true;go(clip(at+Math.sign(y),0,last))
- }else if(d.tour&&travel)transition(at);
+ if(!d.tour)return;
+ const y=d.y-e.clientY,dir=Math.sign(y);
+ if(Math.abs(y)>24&&Math.abs(y)>Math.abs(e.clientX-d.x)){
+  skipClick=true;
+  if(d.busy){
+   if(anim&&anim.to===wrap(anim.origin+dir))pending=dir;
+   else go(d.busy.to+dir);
+   return
+  }
+  const speed=performance.now()-d.time<85?Math.max(0,d.speed*dir):0;
+  if(d.dir===dir&&d.amount)transition(wrap(at+dir),d.from,false,d.amount,speed);
+  else go(at+dir);
+ }else if(!d.busy&&travel)transition(at,cam,false,0,0,true);
 });
-window.addEventListener("pointercancel",()=>{if(drag?.tour&&travel)transition(at);drag=null;skipClick=false});
+window.addEventListener("pointercancel",()=>{
+ if(drag?.tour&&!drag.busy&&travel)transition(at,cam,false,0,0,true);
+ drag=null;skipClick=false
+});
 function zoom(mult){
  const prev=scale;scale=clip(scale*mult,.85,4);pan(dx*scale/prev,dy*scale/prev);
 }
@@ -318,13 +354,14 @@ map.addEventListener("wheel",e=>{
  latched=true;
  const dir=Math.sign(wheelSum);
  if(anim&&!reverse&&now-anim.previous<60&&anim.elapsed<anim.duration*.65)return;
- go(clip((anim?anim.to:at)+dir,0,last));
+ go((anim?anim.to:at)+dir);
 },{passive:false});
 $("plus").onclick=()=>zoom(1.3);$("minus").onclick=()=>zoom(1/1.3);
 $("overview").onclick=()=>toggleMap(!free);$("resume").onclick=()=>toggleMap(false);
 $("home").onclick=()=>go(0);$("next").onclick=$("advance").onclick=()=>go(at+1);$("prev").onclick=()=>go(at-1);
 $("inside").onclick=()=>read(at);$("list").onclick=$("all").onclick=()=>read(-1);
 function read(index){
+ pending=0;drag=null;
  if(!reading)focusBack=document.activeElement;
  if(anim)finish();reading=true;map.inert=true;document.body.style.overflow="hidden";
  reader.hidden=false;reader.classList.add("open");reader.classList.toggle("focused",index>=0);
