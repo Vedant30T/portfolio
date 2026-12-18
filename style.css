@@ -506,21 +506,41 @@ body:has(.modal-overlay:not([hidden])) #reader{overflow:hidden}
 .swim svg{width:100%;display:block;overflow:visible;animation:breach var(--time) linear var(--offset) infinite}
 .fluke{transform-origin:25px 49px;animation:kick 1s ease-in-out infinite alternate}
 @keyframes kick{from{transform:rotate(-16deg)}to{transform:rotate(17deg)}}
-@keyframes crossing{
- 0%{transform:translateX(-30%)}
- 52%,100%{transform:translateX(160%)}
-}
-@keyframes breach{
- 0%,52%,100%{transform:translateY(160%) rotate(0)}
- 8%{transform:translateY(108%) rotate(-55deg)}
- 14%{transform:translateY(22%) rotate(-46deg)}
- 20%{transform:translateY(-40%) rotate(-32deg)}
- 26%{transform:translateY(-76%) rotate(-12deg)}
- 30%{transform:translateY(-81%) rotate(6deg)}
- 34%{transform:translateY(-72%) rotate(25deg)}
- 40%{transform:translateY(-27%) rotate(52deg)}
- 46%{transform:translateY(53%) rotate(69deg)}
- 50%{transform:translateY(132%) rotate(72deg)}
+@keyframes leap {
+ 0%{transform:translate3d(-46.34%,247.56%,0) rotate(-68.1deg)}
+ 1%{transform:translate3d(-38.95%,194.04%,0) rotate(-66.8deg)}
+ 2%{transform:translate3d(-31.55%,143.98%,0) rotate(-65.4deg)}
+ 3%{transform:translate3d(-24.16%,97.37%,0) rotate(-63.7deg)}
+ 4%{transform:translate3d(-16.77%,54.21%,0) rotate(-61.8deg)}
+ 5%{transform:translate3d(-9.37%,14.50%,0) rotate(-59.7deg)}
+ 6%{transform:translate3d(-1.98%,-21.75%,0) rotate(-57.3deg)}
+ 7%{transform:translate3d(5.41%,-54.55%,0) rotate(-54.5deg)}
+ 8%{transform:translate3d(12.80%,-83.90%,0) rotate(-51.2deg)}
+ 9%{transform:translate3d(20.20%,-109.80%,0) rotate(-47.5deg)}
+ 10%{transform:translate3d(27.59%,-132.24%,0) rotate(-43.0deg)}
+ 11%{transform:translate3d(34.98%,-151.23%,0) rotate(-37.9deg)}
+ 12%{transform:translate3d(42.38%,-166.77%,0) rotate(-31.9deg)}
+ 13%{transform:translate3d(49.77%,-178.85%,0) rotate(-25.0deg)}
+ 14%{transform:translate3d(57.16%,-187.48%,0) rotate(-17.3deg)}
+ 15%{transform:translate3d(64.56%,-192.66%,0) rotate(-8.8deg)}
+ 16%{transform:translate3d(71.95%,-194.39%,0) rotate(0.0deg)}
+ 17%{transform:translate3d(79.34%,-192.66%,0) rotate(8.8deg)}
+ 18%{transform:translate3d(86.74%,-187.48%,0) rotate(17.3deg)}
+ 19%{transform:translate3d(94.13%,-178.85%,0) rotate(25.0deg)}
+ 20%{transform:translate3d(101.52%,-166.77%,0) rotate(31.9deg)}
+ 21%{transform:translate3d(108.92%,-151.23%,0) rotate(37.9deg)}
+ 22%{transform:translate3d(116.31%,-132.24%,0) rotate(43.0deg)}
+ 23%{transform:translate3d(123.70%,-109.80%,0) rotate(47.5deg)}
+ 24%{transform:translate3d(131.10%,-83.90%,0) rotate(51.2deg)}
+ 25%{transform:translate3d(138.49%,-54.55%,0) rotate(54.5deg)}
+ 26%{transform:translate3d(145.88%,-21.75%,0) rotate(57.3deg)}
+ 27%{transform:translate3d(153.28%,14.50%,0) rotate(59.7deg)}
+ 28%{transform:translate3d(160.67%,54.21%,0) rotate(61.8deg)}
+ 29%{transform:translate3d(168.06%,97.37%,0) rotate(63.7deg)}
+ 30%{transform:translate3d(175.46%,143.98%,0) rotate(65.4deg)}
+ 31%{transform:translate3d(182.85%,194.04%,0) rotate(66.8deg)}
+ 32%{transform:translate3d(190.24%,247.56%,0) rotate(68.1deg)}
+ 100%{transform:translate3d(200%,300%,0) rotate(70deg)}
 }
 .spray,.wake{position:absolute;left:14%;bottom:11%;width:15%;height:27%;transform-origin:center bottom;animation:splash var(--time) ease-out var(--offset) infinite}
 .spray{background:radial-gradient(ellipse at 15% 44%,white 6%,transparent 9%),radial-gradient(ellipse at 85% 50%,white 7%,transparent 10%),radial-gradient(ellipse at 53% 12%,white 5%,transparent 8%),radial-gradient(ellipse at 36% 82%,#e2ffff 11%,transparent 15%),radial-gradient(ellipse at 68% 84%,white 10%,transparent 13%)}
@@ -618,3 +638,257 @@ body:has(.modal-overlay:not([hidden])) #reader{overflow:hidden}
  #reader .availability-badge{padding-inline:12px;line-height:1.5}
  #reader .footer{padding-bottom:48px}
 }
+
+/* Aerial lagoon and surface reflections */
+body{--lagoon-image:url("assets/sea.webp")}
+#map,#map.night,#reader.open,#reader .lagoon{background:#48c7d5 var(--lagoon-image) center/cover no-repeat}
+#map:before,#map.night:before,#reader .lagoon:before{
+ background:var(--lagoon-image) center/cover no-repeat;mix-blend-mode:screen;opacity:.23;
+ animation:glints 7s ease-in-out infinite alternate;inset:-5px
+}
+@keyframes glints{from{transform:translate3d(-3px,1px,0);opacity:.13}to{transform:translate3d(3px,-3px,0);opacity:.26}}
+#map .mast{background:linear-gradient(#d5fff2c9,transparent)}
+#map .brand,#map #tip{color:#043549;text-shadow:0 1px 4px #eaffff}
+#map.compact .tools>*{padding:10px clamp(7px,2.5vw,13px)}
+#map.compact .tools .btn-nav{font-size:0}
+#map.compact .tools{gap:1px}
+@media(max-width:390px){
+ #reader .readerbar{padding-inline:7px}
+ #reader .readerbar button{padding:10px 8px;font-size:12px}
+}
+@media(max-width:335px){
+ #map.compact .tools>*{padding:9px 7px}
+ #reader .readerbar button{font-size:11px;padding:10px 6px}
+}
+.swim{width:51%;aspect-ratio:1.8}
+.swim img{position:absolute;top:18%;width:100%;animation:breach var(--time) linear var(--offset) infinite}
+#map .pod,#reader .pod{filter:drop-shadow(0 3px 3px #022e4e42)}
+#map .crest{opacity:.8}
+#map .sand{opacity:.94}
+#map.stories:not(.free) .brand,#map.stories:not(.free) #tip{color:#fff;text-shadow:0 1px 5px #00293e}
+#map.stories:not(.free).compact .brand{background:#042e49da}
+#map.stories:not(.free) #card{background:linear-gradient(135deg,#063755f7,#031e34f5);border:1px solid #99ecff96;box-shadow:0 8px 28px #001a3166}
+#map.stories:not(.free) #copy :is(h1,h2){color:white}
+#map.stories:not(.free) #copy p{color:#e2f6ff}
+#map.stories:not(.free) #copy :is(small,strong),#map.stories:not(.free) #advance,#map.stories:not(.free) #repo{color:#94f3ff}
+#map.stories:not(.free) #inside{background:#9df7ff;color:#033349}
+#map.stories:not(.free) #rail button:before{background:#dbfaff80}
+#map.stories:not(.free) #rail button[aria-current=true]:before{background:white}
+#map:not(.free) #islands button.me{pointer-events:none}
+#map:not(.free) #islands button.me.current img{pointer-events:auto;touch-action:pinch-zoom}
+/* The tour viewport must never scroll when a moving island gets focus. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#map{overflow:hidden;overflow:clip;overflow-anchor:none}
+#map .pod,#reader .pod{--time:5.9s;--offset:-.55s}
+#map .pod.east,#reader .pod.east{--time:6.9s;--offset:-3.7s}
+#map:not(.compact):not(.widePhone) .pod{width:clamp(185px,18vw,320px)}
+.pool{inset:0 0 12%;overflow:hidden}
+.swim{bottom:0;width:41%;aspect-ratio:3;animation:leap var(--time) linear var(--offset) infinite;transform-origin:50% 50%}
+.swim img{top:0;width:100%;height:100%;animation:none}
+.spray.takeoff{left:7%;animation-name:launchMist}
+.spray.land{left:78%;animation-name:entryMist}
+.wake{left:70%;animation-name:ringOut}
+.pool:after{content:"";position:absolute;inset:auto 0 0;height:3%;background:radial-gradient(ellipse at 50% 100%,#ebffff91,transparent 68%);animation:waterFlash var(--time) linear var(--offset) infinite}
+@keyframes launchMist{0%,1%{opacity:0;transform:scale(.2)}5%{opacity:1;transform:scale(1.4)}15%,100%{opacity:0;transform:scale(1.9,.2)}}
+@keyframes entryMist{0%,24%{opacity:0;transform:scale(.15)}30%{opacity:1;transform:scale(1.65)}41%,100%{opacity:0;transform:scale(2.2,.1)}}
+@keyframes ringOut{0%,25%{opacity:0;transform:scale(.15)}31%{opacity:1}57%,100%{opacity:0;transform:scale(2.25)}}
+@keyframes waterFlash{0%,38%,100%{opacity:0}5%,29%{opacity:1}}
+#map.compact:not(.free) .pod{width:27vw;max-width:145px}
+#map.compact:not(.free) .pod.west{top:15%}
+#map.compact:not(.free) .pod.east{top:36%}
+/* Animated topic scenes share the tour card and controls. */
+#studio{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden;--glow:#177a90}
+#map.stories:not(.free) #studio{display:block;background:radial-gradient(ellipse at 33% 44%,var(--glow),#0d2642 65%,#07162b 99%)}
+#map.stories:not(.free) #islands{display:none!important}
+#map.stories:not(.free) #card.left{right:6%;left:auto}
+#map.stories:not(.free) .mast{background:linear-gradient(#07182bd1,transparent)}
+#studio svg{position:absolute;left:32%;top:50%;width:min(58vw,104vh);max-height:78%;transform:translate(-50%,-50%);overflow:visible}
+#map[data-story="evenzaa"] #studio{--glow:#86255d}
+#map[data-story="teaching"] #studio,#map[data-story="skills"] #studio{--glow:#197560}
+#map[data-story="credentials"] #studio,#map[data-story="quickevent"] #studio{--glow:#8d533a}
+#map[data-story="ai-digital-evidence"] #studio,#map[data-story="oxo"] #studio{--glow:#534485}
+#map.compact.stories:not(.free) #card.left{left:50%;right:auto}
+#map.compact #studio svg{left:50%;top:var(--art-center,31%);width:98vw;max-height:var(--art-height,38vh)}
+#map.widePhone #studio svg{width:52vw;left:27%}
+#map.widePhone.stories:not(.free) #card.left{right:3%}
+#studio g[class]{transform-box:fill-box}
+.cheer,.restArm,.tapKeys,.pointAt,.breatheBody,.groove,.beam,.codeWrite,.activity,.playMove{transform-origin:center bottom}
+.cheer{animation:waveArms .62s ease-in-out infinite alternate}
+.groove{animation:danceBeat .62s ease-in-out infinite alternate}
+.restArm,.breatheBody{animation:posture 3s ease-in-out infinite alternate}
+.pointAt{animation:lecture 1.9s ease infinite alternate;transform-origin:left center}
+.tapKeys{animation:typeKeys .26s infinite alternate}
+.confetti{animation:fallPaper 4.3s linear infinite}
+.beam{animation:beamTurn 2.4s ease-in-out infinite alternate;transform-origin:top left}
+.beam.reverse{transform-origin:top right;animation-direction:alternate-reverse}
+.codeWrite{animation:fillCode 4s steps(10) infinite;transform-origin:left center}
+.litNode{animation:lightNode 1.65s infinite alternate}
+.signals path,.tracePulse path{stroke-dasharray:14 10;animation:transmit 1.8s linear infinite}
+.tracePulse path{stroke-dasharray:580;animation:monitor 3s linear infinite}
+.hoverPanel{animation:hoverWork 2.6s ease-in-out infinite alternate}
+.activity{animation:meter 1s ease-in-out infinite alternate}
+.playMove{animation:turnGame 5.25s steps(1) infinite both}
+.scanDown{animation:scanData 2.6s ease-in-out infinite alternate}
+.inspect{animation:lensMove 5s ease-in-out infinite alternate}
+.flyBy{animation:birds 14s ease-in-out alternate infinite}
+.sendLetter{animation:deliver 4s ease-in-out infinite}
+#map[inert] #studio *{animation-play-state:paused}
+@keyframes waveArms{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes danceBeat{from{transform:translateY(4px) rotate(-5deg)}to{transform:translateY(-6px) rotate(5deg)}}
+@keyframes posture{to{transform:translateY(-2px) rotate(2deg)}}
+@keyframes lecture{to{transform:rotate(-32deg)}}
+@keyframes typeKeys{to{transform:translateY(6px)}}
+@keyframes fallPaper{0%{opacity:0;transform:translateY(0) rotate(0)}15%,75%{opacity:1}100%{opacity:0;transform:translate(34px,420px) rotate(430deg)}}
+@keyframes beamTurn{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+@keyframes fillCode{0%{transform:scaleX(.04)}32%,89%{transform:scaleX(1)}100%{transform:scaleX(.04)}}
+@keyframes lightNode{from{opacity:.3}to{opacity:1}}
+@keyframes transmit{to{stroke-dashoffset:-120}}
+@keyframes monitor{0%{stroke-dashoffset:580}75%,100%{stroke-dashoffset:0}}
+@keyframes hoverWork{to{transform:translateY(-18px)}}
+@keyframes meter{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes turnGame{0%,90%{opacity:0}5%{opacity:1}}
+@keyframes scanData{to{transform:translateY(175px)}}
+@keyframes lensMove{0%{transform:translate(-160px,50px)}50%{transform:translate(-77px,-23px)}100%{transform:translate(5px,23px)}}
+@keyframes birds{to{transform:translate(315px,-36px)}}
+@keyframes deliver{0%{transform:translate(0,0);opacity:0}14%{opacity:1}50%{transform:translate(110px,-120px) rotate(-10deg)}82%{transform:translate(250px,-57px) scale(.75);opacity:1}95%,100%{transform:translate(278px,-48px) scale(.1);opacity:0}}
+
+#map.stories:not(.free) :is(.lagoon,#water),#map.stories:not(.free)::before,#map.free #backBeach{display:none!important}
+#sceneToggle{position:absolute;z-index:5;transform:translate(-50%,-50%);width:clamp(155px,14vw,205px);padding:0;border:0;background:none;touch-action:manipulation;cursor:pointer;filter:drop-shadow(0 5px 3px #123d4c55)}
+#sceneToggle svg{display:block;width:100%;transform:rotate(-6deg);transition:transform .25s}
+#sceneToggle:is(:focus-visible,:hover) svg{transform:rotate(0) scale(1.06)}
+#map.compact #sceneToggle,#map.widePhone #sceneToggle{width:136px}
+#backBeach{background:#ffe1a2;color:#53331b;border-radius:30px}
+#map.compact.stories .tools>*{padding-inline:clamp(6px,2vw,10px);font-size:12px}
+#map.compact.stories .tools .btn-nav{font-size:0}
+#map.compact.stories .tools .btn-nav:after{font-size:12px}
+#map.compact.stories .mast{padding-inline:2.5%}
+#map.stories:not(.free) #studio{animation:openStage .45s ease-out}
+@keyframes openStage{from{opacity:.2;scale:1.04}}
+#studio :is(.rollLeft,.rollRight,.raiseRig,.screenIn,.crewLeft,.crewRight,.showTime,.guestsIn,.setupTitle,.liveTitle,.finale){animation-duration:15s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.rollLeft,.crewLeft{--entry:-190px;--exit:-140px}
+.rollRight,.crewRight{--entry:190px;--exit:140px}
+.rollLeft,.rollRight{animation-name:truckIn}
+.crewLeft,.crewRight{animation-name:crewIn;opacity:0}
+.raiseRig{animation-name:hoist}
+.screenIn{animation-name:unveil;transform-origin:top center}
+.showTime{animation-name:liveShow}
+.guestsIn{animation-name:arrivals}
+.setupTitle{animation-name:prep;opacity:0}
+.liveTitle{animation-name:onAir}
+.finale{animation-name:encore;opacity:0}
+@keyframes truckIn{0%,100%{transform:translateX(var(--entry))}19%,96%{transform:none}96%{opacity:1}99%{opacity:0}}
+@keyframes crewIn{0%,100%{transform:translateX(var(--entry));opacity:1}19%,24%{transform:none;opacity:1}35%,99%{transform:translateX(var(--exit));opacity:0}}
+@keyframes hoist{0%,4%,100%{transform:translateY(118px)}23%,96%{transform:none}}
+@keyframes unveil{0%,18%,100%{transform:scaleY(0)}32%,96%{transform:none}}
+@keyframes liveShow{0%,32%,99%,100%{opacity:0}39%,95%{opacity:1}}
+@keyframes arrivals{0%,35%,100%{transform:translateY(168px);opacity:0}48%,95%{transform:none;opacity:1}}
+@keyframes prep{0%,27%{opacity:1}33%,100%{opacity:0}}
+@keyframes onAir{0%,33%,78%,100%{opacity:0}39%,74%{opacity:1}}
+@keyframes encore{0%,78%,98%,100%{opacity:0}81%,94%{opacity:1}}
+.footA,.footB{transform-origin:top center;animation:stepCrew .32s ease-in-out infinite alternate}
+.footB{animation-direction:alternate-reverse}
+@keyframes stepCrew{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+#map.free #studio *{animation-play-state:paused}
+
+#actor{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#map:not(.stories) #actor,#map.free #actor,#map.stories #tip{display:none}
+#map #backBeach{position:absolute;bottom:3%;left:4%;width:clamp(146px,13vw,208px);background:none;padding:0;border:0;z-index:6;cursor:pointer;filter:drop-shadow(0 5px 4px #09102680)}
+#backBeach svg{width:100%;display:block;transform:rotate(-5deg);transition:transform .24s ease}
+#backBeach:hover svg,#backBeach:focus-visible svg{transform:rotate(0deg) scale(1.07)}
+#map.compact #backBeach{top:79px;bottom:auto;left:2%;width:118px}
+#map.widePhone #backBeach{bottom:0;left:1%;width:106px}
+#map.stories:not(.free) #studio svg{width:min(64vw,120vh);left:32%;max-height:82%}
+#map.compact.stories #studio svg{width:109vw;left:50%;max-height:var(--art-height)}
+#map.widePhone.stories #studio svg{width:56vw;left:27%}
+#map.stories[data-story=home] #studio svg{width:100%;height:100%;max-height:none;top:50%;left:50%}
+#map.stories[data-story=home] #studio{background:#0c1c38}
+#map.stories[data-story=home] #card{background:linear-gradient(140deg,#262249fa,#0a1836fa);border-color:#ffcf9b;box-shadow:inset 0 1px #ffecc950,0 18px 58px #090e294d}
+#map.stories[data-story=home] #copy :is(small,strong),#map.stories[data-story=home] #advance{color:#ffcf99}
+#map.stories[data-story=home] #inside{background:#ffcd91;color:#20193c}
+#map.stories #studio:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff21 1px,transparent 1.5px) 0 0/32px 32px;mask-image:linear-gradient(115deg,#000,transparent 70%)}
+#map.stories[data-story=evenzaa] #studio{background:radial-gradient(ellipse at 30% 60%,#ac317a,#441854 48%,#100f32 92%)}
+#map.stories[data-story=forensics] #studio{--glow:#036a65}
+#map.stories[data-story=projects] #studio{--glow:#893e61}
+#map.stories[data-story=development] #studio{--glow:#385fb9}
+.sparkBay{animation:shimmerBay 2.7s ease-in-out infinite alternate}
+.traffic{animation:driveBay 10s linear infinite}
+@keyframes driveBay{from{transform:translateX(-55px)}to{transform:translateX(800px)}}
+@keyframes shimmerBay{from{opacity:.2;transform:translateX(-8px)}to{opacity:1;transform:translateX(9px)}}
+.episode:not(.ep0){transform-origin:center;animation:stage17 .66s ease-out both}
+.ep1 .consoleIn,.ep6 .consoleIn{animation:monitorIn .8s ease-out both;transform-origin:center}
+.bootChip,.ep5>g,.ep9>g,.ep11>g:not(.confetti){animation:appear17 .6s ease-out both;transform-origin:center}
+.ep5>g:nth-child(2),.ep9>g:nth-of-type(2){animation-delay:.15s}
+.ep5>g:nth-child(3),.ep9>g:nth-of-type(3){animation-delay:.3s}
+.compile,.verifiedTick,.resultStep{animation:result17 5.5s ease-in-out infinite both;transform-origin:center}
+.compile{animation-delay:1.2s!important}
+.verifiedTick{animation-delay:1.5s!important}
+@keyframes stage17{from{opacity:.1;transform:translateY(24px) scale(.91)}}
+@keyframes monitorIn{from{transform:scaleY(.02)}}
+@keyframes appear17{from{transform:translateY(19px) scale(.82);opacity:0}}
+@keyframes result17{0%,98%,100%{opacity:0;transform:scale(.66)}10%,85%{opacity:1;transform:scale(1)}}
+
+#map.stories[data-story=home] #backBeach{inset:0 auto auto 0;width:var(--bw);transform:translate3d(var(--bx),var(--by),0) rotate(var(--turn));z-index:5;will-change:transform}
+#map.stories[data-story=home] #backBeach svg{transform:none}
+#map.stories[data-story=home] #backBeach:hover svg{transform:scale(1.05)}
+#map.stories:not(.free) #studio{background:radial-gradient(ellipse at 32% 50%,var(--glow),#101b39 70%,#061027)}
+#map.stories[data-story=home]:not(.free) #studio{background:#0c1c38}
+#map[data-story=skills] #studio{--glow:#074c79}
+#map[data-story=teaching] #studio{--glow:#99513b}
+#map[data-story=credentials] #studio{--glow:#863358}
+#map[data-story=netpulse] #studio{--glow:#0b647f}
+#map[data-story=contact] #studio{--glow:#6958a2}
+#map.compact.stories:not([data-story=home]) #studio svg{max-height:calc(var(--art-height) - 25px);top:calc(var(--art-center) + 15px);width:102vw}
+#studio .ep9>g,#studio .ep11>g{animation:none}
+#studio .ep11>.applause18{animation:afterAward 7s infinite}
+#studio .ep11>.diploma18{animation:handOver 7s ease-in-out infinite}
+#studio .ep9>.booked18{animation:confirm18 6s infinite}
+.twinkle18,.equalizer{animation:glint18 1.6s infinite alternate}
+.chip18{animation:power18 6s infinite;transform-origin:center}
+.coreSpin{animation:circle18 15s linear infinite;transform-origin:center}
+.loadFirst,.rent18{animation:build18 6s infinite both;transform-origin:center}
+.shipCode,.float18{animation:floatUp 1.3s infinite alternate ease-in-out}
+.pointer18{animation:pointerPath 6s infinite}
+.detect18{animation:inspect18 7s infinite ease-in-out}
+.headTilt{animation:listen18 2s ease-in-out infinite alternate;transform-origin:center bottom}
+.ask18{animation:askQuestion 5s infinite;transform-origin:bottom left}
+.deck18{animation:choose18 6s infinite;transform-origin:bottom center}
+.select18{animation:pick18 6s infinite}
+.packet18{animation:route18 3s linear infinite}
+.pulse18{animation:ping18 3s infinite;transform-origin:center}
+.give18,.take18{transform-origin:left top;animation:present18 7s infinite}
+.take18{animation-name:accept18}
+.post18{animation:flyPost 5s infinite}
+.delivered18{animation:confirm18 5s infinite}
+@keyframes glint18{from{opacity:.18}to{opacity:1}}
+@keyframes power18{0%,22%,100%{transform:scale(1)}10%{transform:scale(1.13)}}
+@keyframes circle18{to{transform:rotate(360deg)}}
+@keyframes build18{0%,98%,100%{opacity:0;transform:scale(.75)}12%,86%{opacity:1;transform:none}}
+@keyframes confirm18{0%,54%,100%{opacity:0}63%,91%{opacity:1}}
+@keyframes floatUp{to{transform:translateY(-14px)}}
+@keyframes pointerPath{0%,100%{transform:translate(94px,84px)}32%{transform:translate(-87px,-43px)}60%,73%{transform:translate(44px,21px)}}
+@keyframes inspect18{0%,100%{transform:none}35%{transform:translate(179px,108px)}69%{transform:translate(360px,0)}}
+@keyframes listen18{to{transform:rotate(6deg)}}
+@keyframes askQuestion{0%,42%,100%{transform:rotate(94deg)}55%,85%{transform:rotate(0)}}
+@keyframes choose18{0%,28%,100%{transform:none}10%,21%{transform:translateY(-34px) scale(1.06)}}
+@keyframes pick18{0%,24%,100%{transform:none}33%,58%{transform:translateX(370px)}67%,91%{transform:translateX(185px)}}
+@keyframes route18{0%{transform:none}82%,100%{transform:translateX(502px)}}
+@keyframes ping18{0%,80%{opacity:0}82%{opacity:1}100%{transform:scale(2);opacity:0}}
+@keyframes present18{0%,45%,100%{transform:none}60%,90%{transform:rotate(54deg)}}
+@keyframes accept18{0%,100%{transform:rotate(52deg)}24%,90%{transform:none}}
+@keyframes handOver{0%,8%{transform:translate(-58px,9px) rotate(-4deg)}30%,46%{transform:none}65%,91%{transform:translate(57px,-13px) rotate(4deg)}95%,97%{opacity:0}0%,91%,100%{opacity:1}100%{transform:translate(-58px,9px) rotate(-4deg)}}
+@keyframes afterAward{0%,50%,100%{opacity:0}60%,89%{opacity:1}}
+@keyframes flyPost{0%{transform:none}25%{transform:translate(142px,-110px)}55%,91%{transform:translate(415px,3px) rotate(48deg)}0%,50%{opacity:1}60%,100%{opacity:0}}
+.post18,.diploma18{transform-origin:center}
+.turn0{animation:turn0 7s infinite}@keyframes turn0{0%,3%,100%{opacity:0}7%,95%{opacity:1}}
+.turn1{animation:turn1 7s infinite}@keyframes turn1{0%,16%,100%{opacity:0}20%,95%{opacity:1}}
+.turn2{animation:turn2 7s infinite}@keyframes turn2{0%,29%,100%{opacity:0}33%,95%{opacity:1}}
+.turn3{animation:turn3 7s infinite}@keyframes turn3{0%,42%,100%{opacity:0}46%,95%{opacity:1}}
+.turn4{animation:turn4 7s infinite}@keyframes turn4{0%,55%,100%{opacity:0}59%,95%{opacity:1}}
+.win18{animation:win18 7s infinite}@keyframes win18{0%,68%,100%{opacity:0}72%,95%{opacity:1}}
+#studio .ep4 .pointAt{animation:chalk18 2.5s ease-in-out alternate infinite;transform-origin:0 68%}
+@keyframes chalk18{to{transform:rotate(13deg)}}
+#studio .ep5>g{animation:none}
+#studio .ep5>.select18{animation:pick18 6s infinite}
+#studio .ep11 .give18,#studio .ep11 .take18{transform-origin:0 0}
+#studio .ep11 .diploma18{transform-origin:center}
+#map.stories[data-story=home] #backBeach:focus-visible{outline:3px solid #fff}

@@ -1,8 +1,7 @@
-Vedant Atlas v9
-All thirteen islands have sandy shores. In Full motion, two waves wash onto the active beach. Less motion keeps the sea still.
-The List and Map share the same beach scenery. Select Less motion in the tour to pause the dolphins and water.
-Extract the full folder and open index.html. Upload index.html, style.css, script.js and assets together if hosting. No external scripts or installation required.
+Vedant Atlas v18
+Extract the ZIP and open portfolio/index.html or publish the contents of portfolio together.
 
-Scroll, swipe or use the arrow keys to tour the islands. The tour loops from Contact to Home in either direction. Map allows panning, zooming and direct selection. Click Full motion to reduce movement, or Less motion to restore it. The mode is remembered when browser storage permits. The full tour is enabled on first use by design.
-GitHub links go directly to verified repositories. O-X-O has no confirmed repository.
-The original personal documents and contact details remain included. Check before publishing.
+The beach tour opens at the portrait. Select the wooden Story mode sign to watch illustrated scenes. Scroll, swipe or use the arrows to change sections. Select the wooden Switch theme sign to keep your current stop and return to the islands. Select the brand to return home. D switches modes, Escape exits a scene. Map and List provide direct navigation.
+
+Story mode opens with a character introduction lasting about 8.5 seconds. Select Less motion for the final pose.
+Evenzaa runs a 15-second loop from stage setup to the live event and closing celebration. Enable full motion to see the animation. Reduced motion shows a still concert.
