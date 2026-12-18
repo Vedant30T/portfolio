@@ -346,60 +346,60 @@ body:has(.modal-overlay:not([hidden])) #reader{overflow:hidden}
 /* Phone tour. Use static gradients so swipes only move the existing layers. */
 .introPhone{display:none}
 #map.night{
- --mint:#7af7c5;--shell:#052c28;--rim:1px solid #96ffdd40;
- color:#f5fffc;background:radial-gradient(ellipse 85% 55% at 52% 34%,#106252 0%,#073d36 45%,transparent 90%),linear-gradient(150deg,#062e29,#021613 84%)
+ --aqua:#63e6fa;--shell:#08283e;--rim:1px solid #96eaff40;
+ color:#f5fbff;background:radial-gradient(ellipse 85% 55% at 52% 34%,#069494 0%,#084d66 45%,transparent 90%),linear-gradient(150deg,#072c47,#061426 84%)
 }
 #map.night:before{
- background:radial-gradient(circle,#9bffdd29 .75px,transparent 1px) center/24px 24px;
+ background:radial-gradient(circle,#98eaff29 .75px,transparent 1px) center/24px 24px;
 }
 .night .introWide{display:none}
 .night .introPhone{display:inline}
-.night .mast{background:linear-gradient(#03241ff5,transparent);padding:14px 4% 8px}
+.night .mast{background:linear-gradient(#062037f5,transparent);padding:14px 4% 8px}
 .night .brand{font-size:0;gap:0}
 .night .brand img{display:none}
 .night .brand:before{content:"VT";font:bold 23px/1 Arial,sans-serif;letter-spacing:-2px}
-.night .brand:after{content:"";width:6px;height:6px;margin:12px 0 0 3px;background:var(--mint);border-radius:50%}
-#map.night :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.night .brand:after{content:"";width:6px;height:6px;margin:12px 0 0 3px;background:var(--aqua);border-radius:50%}
+#map.night :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 .night .tools,.night #dock,.night #zoom,.night #motion{
- background:#062d28;border:var(--rim);color:#effff9;box-shadow:none;padding:3px
+ background:#092d45;border:var(--rim);color:#effbff;box-shadow:none;padding:3px
 }
 .night .tools>*{padding:10px 14px;font-size:13px}
 .night .tools .btn-nav,.night #inside,.night #resume{
- background:var(--mint);color:#042a20;font-weight:750
+ background:var(--aqua);color:#032238;font-weight:750
 }
 .night .tools .btn-nav{font-size:0}
 .night .tools .btn-nav:after{content:"CV ↓";font-size:13px}
 #map.night #islands .me img{
  border:5px solid white;
- box-shadow:0 0 0 5px #06332d,0 0 0 7px #7affce,0 10px 25px #00191555
+ box-shadow:0 0 0 5px #083b52,0 0 0 7px #5ceafa,0 10px 25px #00162b55
 }
-#map.night #islands .detail.d-home{inset:9%;border:1.5px solid #aeffdf6b}
-.night .d-home i{background:#f0fff9;box-shadow:0 0 12px 4px #62fbc6;width:8px;height:8px}
-#map.night.free #islands button.current span{background:var(--mint);color:#052e27}
-#map.night.free #islands button:after{border-color:var(--mint)}
+#map.night #islands .detail.d-home{inset:9%;border:1.5px solid #aef3ff6b}
+.night .d-home i{background:#f0fbff;box-shadow:0 0 12px 4px #54eaff;width:8px;height:8px}
+#map.night.free #islands button.current span{background:var(--aqua);color:#06293b}
+#map.night.free #islands button:after{border-color:var(--aqua)}
 .night #card{
  border:var(--rim);border-radius:23px;
- background:linear-gradient(120deg,#113f38,#072c28 80%);
- box-shadow:inset 0 1px #c7ffef12,0 10px 25px #0015113d
+ background:linear-gradient(120deg,#12445e,#0a253e 80%);
+ box-shadow:inset 0 1px #c7f8ff12,0 10px 25px #0010213d
 }
 .night #card:before{display:none}
-.night #copy small{color:var(--mint);font-size:10px;letter-spacing:.13em;margin:0 0 7px}
-.night #copy small:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 1px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 4px #76f7c218}
+.night #copy small{color:var(--aqua);font-size:10px;letter-spacing:.13em;margin:0 0 7px}
+.night #copy small:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 1px;background:var(--aqua);border-radius:50%;box-shadow:0 0 0 4px #5deaff18}
 .night #copy h1,.night #copy h2{letter-spacing:-.045em;color:white}
-.night #copy h1:after{content:".";color:var(--mint)}
-.night #copy p{color:#c9e4dc}
-.night #copy strong{color:#b5f7e1;border-color:#95ffdc2e}
-.night #advance,.night #repo{color:var(--mint)}
+.night #copy h1:after{content:".";color:var(--aqua)}
+.night #copy p{color:#cbe2ef}
+.night #copy strong{color:#b5eeff;border-color:#96eaff2e}
+.night #advance,.night #repo{color:var(--aqua)}
 .night #card .actions{gap:4px;align-items:center}
 .night #card .actions>*{min-height:38px;display:inline-flex;align-items:center;padding:9px 8px}
 .night #card #inside{padding:10px 14px}
 .night #advance{margin-left:auto}
-.night #dock button,.night #zoom button{color:var(--mint);padding:5px 12px;min-height:37px}
-.night #dock button:hover,.night #zoom button:hover,.night .tools button:hover{background:#174f46;color:white}
+.night #dock button,.night #zoom button{color:var(--aqua);padding:5px 12px;min-height:37px}
+.night #dock button:hover,.night #zoom button:hover,.night .tools button:hover{background:#155676;color:white}
 .night #counter{font-size:12px;min-width:62px}
 .night #motion{font-size:11px;padding:11px 13px}
-.night #motion:before{display:inline-block;background:var(--mint)}
-.quiet .night #motion:before{background:#8eaaa1}
+.night #motion:before{display:inline-block;background:var(--aqua)}
+.quiet .night #motion:before{background:#8aa6b8}
 .compact #card,.compact #card.left{bottom:123px;padding:18px 19px;max-height:43dvh}
 .compact #copy h1{font-size:clamp(29px,8.6vw,39px)}
 .compact #copy h2{font-size:clamp(23px,7vw,34px)}
@@ -411,8 +411,8 @@ body:has(.modal-overlay:not([hidden])) #reader{overflow:hidden}
 .compact #motion{bottom:69px;right:4%}
 .compact #rail{display:grid;grid-template-columns:repeat(13,1fr);top:58px;left:4%;width:92%;transform:none}
 .compact #rail button{width:100%;height:20px}
-.compact #rail button:before{width:82%;height:3px;border-radius:4px;margin:auto;background:#b7f7dd35}
-.compact #rail button[aria-current=true]:before{background:var(--mint);box-shadow:0 0 8px #75fbc66b}
+.compact #rail button:before{width:82%;height:3px;border-radius:4px;margin:auto;background:#b7edff35}
+.compact #rail button[aria-current=true]:before{background:var(--aqua);box-shadow:0 0 8px #62e8ff6b}
 .compact #counter{font-variant-numeric:tabular-nums}
 .compact #zoom{right:4%}
 @media(min-width:380px){

@@ -235,11 +235,11 @@ function bake(){
  canvas.width=9*density;canvas.height=7.2*density;
  canvas.style.width=canvas.width+"px";canvas.style.height=canvas.height+"px";
  ctx.setTransform(density,0,0,density,4.8*density,3.6*density);
- ctx.lineWidth=.004;ctx.strokeStyle=night?"#84ffd599":"#3581979a";ctx.setLineDash([.013,.018]);
+ ctx.lineWidth=.004;ctx.strokeStyle=night?"#8eefff99":"#3581979a";ctx.setLineDash([.013,.018]);
  ctx.stroke(routePath);ctx.setLineDash([]);
  borders.forEach(rings=>rings.forEach((ring,q)=>{
-  ctx.lineWidth=.0035;ctx.strokeStyle=night?["#6af4c870","#54d8ae44","#58ecc02b"][q]:["#26758477","#47869e4d","#47869e2b"][q];
-  if(!q){ctx.fillStyle=night?"#33dda516":"#ecfffa99";ctx.fill(ring)}ctx.stroke(ring);
+  ctx.lineWidth=.0035;ctx.strokeStyle=night?["#68eafa70","#54bfe844","#58c9ec2b"][q]:["#26758477","#47869e4d","#47869e2b"][q];
+  if(!q){ctx.fillStyle=night?"#33c7ff16":"#ecfffa99";ctx.fill(ring)}ctx.stroke(ring);
  }));
 }
 function paint(){
