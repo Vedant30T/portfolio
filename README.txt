@@ -1,4 +1,5 @@
-Vedant Atlas v6
+Vedant Atlas v7
+The Home portrait has two rotating wave layers. Choose Less motion to keep the waves still.
 Extract the full folder and open index.html. Upload index.html, style.css, script.js and assets together if hosting. No external scripts or installation required.
 
 Scroll, swipe or use the arrow keys to tour the islands. The tour loops from Contact to Home in either direction. Map allows panning, zooming and direct selection. Click Full motion to reduce movement, or Less motion to restore it. The mode is remembered when browser storage permits. The full tour is enabled on first use by design.

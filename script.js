@@ -167,6 +167,29 @@ function tick(now){
  cam=flight(a.from,end,p);paint();
  frame=requestAnimationFrame(tick);
 }
+// Two rounded tidal contours, projected onto a shallow plane behind the portrait.
+// The geometry is built once. Only the two SVG transforms change during playback.
+function tideLayer(){
+ const base=document.createElement('div');
+ base.className="tide";
+ base.setAttribute("aria-hidden","true");
+ const wave="M-199 -25 C-194 -88 -142 -96 -104 -148 S-14 -211 45 -183 S98 -127 154 -103 S214 -6 184 43 S166 130 107 155 S34 205 -31 183 S-93 141 -151 119 S-204 31 -199 -25Z";
+ const sheet=(name,top,edge)=>`<svg viewBox="-240 -240 480 480" focusable="false">
+  <defs>
+   <linearGradient id="${name}" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="${top}"/><stop offset=".48" stop-color="${edge}"/>
+    <stop offset=".76" stop-color="${top}"/><stop offset="1" stop-color="${edge}"/>
+   </linearGradient>
+  </defs>
+  <path d="${wave}" fill="url(#${name})" stroke="${top}" stroke-width="2.4"/>
+  <path d="${wave}" transform="scale(.945)" fill="none" stroke="#e0ffff" opacity=".6" stroke-width="1.6"/>
+  <path d="${wave}" transform="scale(.88)" fill="#003856" fill-opacity=".42" stroke="${top}" stroke-width="2"/>
+  <path d="${wave}" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 380 6 170" opacity=".85"/>
+ </svg>`;
+ base.innerHTML=sheet("deepTide","#2bc7e1","#06446a")+sheet("surfTide","#80f3ff","#00788e");
+ return base;
+}
+
 places.forEach(({id,name,file},i)=>{
  const b=document.createElement("button"),m=document.createElement("button");
  b.setAttribute("aria-label",name);b.className=i===0?"me":"";
@@ -174,7 +197,8 @@ places.forEach(({id,name,file},i)=>{
  const layer=document.createElement("div");layer.className="detail d-"+id;
  layer.setAttribute("aria-hidden","true");
  layer.innerHTML=id==="development"?'<b>const app =</b><b>  build();</b><b>app.run();</b>':'<i></i><i></i><i></i>';
- const label=document.createElement("span");label.textContent=name;b.append(img,layer,label);
+ const label=document.createElement("span");label.textContent=name;if(i===0)b.append(tideLayer());
+ b.append(img,layer,label);
  b.style.animationDelay=(-i*.27)+"s";b.title=name;
  b.onclick=e=>{if((skipClick&&e?.detail)||anim)return;if(!free&&at===i)read(i);else go(i,true)};
  m.title=name;m.setAttribute("aria-label",name);m.onclick=()=>go(i,true);
