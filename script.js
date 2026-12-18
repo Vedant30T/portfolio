@@ -167,29 +167,37 @@ function tick(now){
  cam=flight(a.from,end,p);paint();
  frame=requestAnimationFrame(tick);
 }
-// Two rounded tidal contours, projected onto a shallow plane behind the portrait.
-// The geometry is built once. Only the two SVG transforms change during playback.
-function tideLayer(){
+// Coastline and shallow reef. The two foam crests travel toward shore in sequence.
+function tideLayer(i){
  const base=document.createElement('div');
  base.className="tide";
  base.setAttribute("aria-hidden","true");
- const wave="M-199 -25 C-194 -88 -142 -96 -104 -148 S-14 -211 45 -183 S98 -127 154 -103 S214 -6 184 43 S166 130 107 155 S34 205 -31 183 S-93 141 -151 119 S-204 31 -199 -25Z";
- const sheet=(name,top,edge)=>`<svg viewBox="-240 -240 480 480" focusable="false">
-  <defs>
-   <linearGradient id="${name}" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="${top}"/><stop offset=".48" stop-color="${edge}"/>
-    <stop offset=".76" stop-color="${top}"/><stop offset="1" stop-color="${edge}"/>
-   </linearGradient>
-  </defs>
-  <path d="${wave}" fill="url(#${name})" stroke="${top}" stroke-width="2.4"/>
-  <path d="${wave}" transform="scale(.945)" fill="none" stroke="#e0ffff" opacity=".6" stroke-width="1.6"/>
-  <path d="${wave}" transform="scale(.88)" fill="#003856" fill-opacity=".42" stroke="${top}" stroke-width="2"/>
-  <path d="${wave}" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 380 6 170" opacity=".85"/>
- </svg>`;
- base.innerHTML=sheet("deepTide","#2bc7e1","#06446a")+sheet("surfTide","#80f3ff","#00788e");
+ const curve="M-191 -14 C-190 -70 -154 -81 -128 -118 S-61 -174 -19 -166 S50 -183 90 -157 S134 -118 160 -76 S202 -21 187 26 S156 69 144 105 S87 160 43 155 S-19 183 -67 163 S-96 134 -138 114 S-193 47 -191 -14Z";
+ const shell=(content,cls)=>`<svg class="${cls}" viewBox="-240 -240 480 480" focusable="false">${content}</svg>`;
+ const crest=shell(`<path d="${curve}" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="94 9 12 5 38 2 4 11 66 28"/>
+  <path d="${curve}" transform="scale(1.023)" fill="none" stroke="#eeffff" stroke-width="1.8" stroke-dasharray="18 11 2 4 6 8 45 50"/>`,"crest");
+ const palm=`<ellipse cx="0" cy="2" rx="19" ry="5" fill="#a66c3e" opacity=".3"/>
+ <path fill="#995a32" d="M-4 2 Q1 -20 -14 -40 Q6 -24 4 2Z"/>
+ <g transform="translate(-12 -37)">
+ <path fill="#126b62" d="M0 0Q-26 -12 -32 11Q-15 2 0 0Q-15 7 -9 25Q-4 9 0 0Q13 6 17 19Q21 1 0 0"/>
+ <path fill="#159975" d="M0 0Q-18 -23 -32 -6Q-19 -9 0 0Q1 -27 22 -22Q8 -15 0 0Q22 -15 31 3Q15 -2 0 0"/>
+ <path fill="#60c878" d="M0 0Q-20 -18 -9 -29Q1 -20 0 0Q10 -13 24 -7Q10 -9 0 0"/>
+ </g>`;
+ const sign=i%2?-1:1;
+ base.innerHTML=shell(`<defs>
+  <linearGradient id="sand${i}" x2=".4" y2="1"><stop stop-color="#fff9d7"/><stop offset=".67" stop-color="#ffe4a6"/><stop offset="1" stop-color="#e9ad64"/></linearGradient>
+ </defs>
+ <g transform="scale(${sign} 1)">
+ <path d="${curve}" transform="scale(1.155)" fill="#46cfce" fill-opacity=".51" stroke="#cefffa" stroke-opacity=".6" stroke-width="2"/>
+ <path d="${curve}" transform="scale(1.084)" fill="#8ef0db" stroke="#ddfff8" stroke-width="3"/>
+ <path d="${curve}" fill="url(#sand${i})" stroke="#fff9e8" stroke-width="6"/>
+ <path d="${curve}" transform="scale(.953)" fill="none" stroke="#fff5cc" stroke-width="4" stroke-dasharray="70 44 5 14"/>
+ <g transform="translate(-152 64) scale(.98 1.2)">${palm}</g>
+ <g transform="translate(152 42) scale(-.74 .94)">${palm}</g>
+ <g fill="#b28b64"><ellipse cx="-157" cy="70" rx="8" ry="5"/><ellipse cx="-143" cy="71" rx="4" ry="3"/><ellipse cx="143" cy="49" rx="6" ry="4"/></g>
+ </g>`,"sand")+crest+crest;
  return base;
 }
-
 places.forEach(({id,name,file},i)=>{
  const b=document.createElement("button"),m=document.createElement("button");
  b.setAttribute("aria-label",name);b.className=i===0?"me":"";
@@ -197,7 +205,7 @@ places.forEach(({id,name,file},i)=>{
  const layer=document.createElement("div");layer.className="detail d-"+id;
  layer.setAttribute("aria-hidden","true");
  layer.innerHTML=id==="development"?'<b>const app =</b><b>  build();</b><b>app.run();</b>':'<i></i><i></i><i></i>';
- const label=document.createElement("span");label.textContent=name;if(i===0)b.append(tideLayer());
+ const label=document.createElement("span");label.textContent=name;b.append(tideLayer(i));
  b.append(img,layer,label);
  b.style.animationDelay=(-i*.27)+"s";b.title=name;
  b.onclick=e=>{if((skipClick&&e?.detail)||anim)return;if(!free&&at===i)read(i);else go(i,true)};
@@ -245,26 +253,15 @@ function point(i,t){
 const routePath=new Path2D();
 routePath.moveTo(0,0);
 for(let n=0;n<last;n++)for(let v=1;v<=32;v++)routePath.lineTo(...point(n,v/32));
-const borders=places.map(({x,y},j)=>[0,1,2].map(q=>{
- const shape=new Path2D();
- for(let l=0;l<=80;l++){
-  const angle=l*Math.PI/40,r=.47+.039*q+.017*Math.sin(5*angle+j)+.012*Math.cos(8*angle);
-  shape.lineTo(x+r*Math.cos(angle),y+.09+r*.77*Math.sin(angle));
- }
- shape.closePath();return shape;
-}));
-// Draw the route and coastlines once. Move this single layer with the islands.
+// Draw the route once. Move this single layer with the islands.
 let night,density;
 function bake(){
  canvas.width=9*density;canvas.height=7.2*density;
  canvas.style.width=canvas.width+"px";canvas.style.height=canvas.height+"px";
  ctx.setTransform(density,0,0,density,4.8*density,3.6*density);
- ctx.lineWidth=.004;ctx.strokeStyle=night?"#8eefff99":"#3581979a";ctx.setLineDash([.013,.018]);
+ ctx.lineWidth=.004;ctx.strokeStyle="#08667fb0";ctx.setLineDash([.013,.018]);
  ctx.stroke(routePath);ctx.setLineDash([]);
- borders.forEach(rings=>rings.forEach((ring,q)=>{
-  ctx.lineWidth=.0035;ctx.strokeStyle=night?["#68eafa70","#54bfe844","#58c9ec2b"][q]:["#26758477","#47869e4d","#47869e2b"][q];
-  if(!q){ctx.fillStyle=night?"#33c7ff16":"#ecfffa99";ctx.fill(ring)}ctx.stroke(ring);
- }));
+
 }
 function paint(){
  scheduled=false;

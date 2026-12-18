@@ -437,13 +437,184 @@ body:has(.modal-overlay:not([hidden])) #reader{overflow:hidden}
 .widePhone #card .actions>*{font-size:11px;padding:6px;min-height:32px}
 .widePhone #card #inside{padding:7px 10px}
 
-/* Perspective stays fixed while the water turns independently of the image. */
-#map #islands .me{isolation:isolate;overflow:visible}
-.tide{display:none;position:absolute;inset:-10%;z-index:-1;pointer-events:none;transform:translateY(2%) rotate(-6deg) scaleY(.81)}
-#map:not(.free) .me.current .tide{display:block}
-.tide svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:center;animation:tideTurn 28s linear infinite;opacity:.83}
-.tide svg:last-child{inset:5%;width:90%;height:90%;animation:tideTurn 19s linear infinite reverse;animation-delay:-6s;opacity:.94}
-@keyframes tideTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.quiet .tide svg:last-child{transform:rotate(55deg)}
-#map:not(.night) .tide svg{opacity:.68}
-#map:not(.night) .tide svg:last-child{opacity:.87}
+/* Sunlit shallows and deeper channels */
+#map,#map.night{
+ --aqua:#07556b;--ink:#08364b;--paper:#fffdf5;--rim:1px solid #ffffffc9;
+ color:var(--ink);
+ background:
+ radial-gradient(ellipse at 10% 0%,#e1fff5,transparent 50%),
+ radial-gradient(ellipse at 93% 75%,#89ecdf,transparent 53%),
+ radial-gradient(ellipse at 60% 22%,#7de5e0,transparent 43%),
+ linear-gradient(145deg,#68d7d6,#23b6ca 55%,#42aaca)
+}
+#map:before,#map.night:before{
+ inset:-44px;opacity:.62;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='220' viewBox='0 0 340 220'%3E%3Cg fill='none' stroke='white' stroke-linecap='round'%3E%3Cpath opacity='.67' stroke-width='2' d='M26 42q6 4 13 0t13 0m139 117q7 4 14 0t14 0M286 79q4 3 9 0t9 0'/%3E%3Cpath opacity='.46' d='M32 48h9m157 117h12M75 109q23 -7 48 0t34 0M240 27q16 -5 32 0m-135 34h12m151 123h18M21 187q12 -3 24 0'/%3E%3Cpath stroke-width='2' d='M81 176h8m-4 -4v8M227 84h7m-3 -3v6M160 16h4'/%3E%3C/g%3E%3C/svg%3E") repeat;
+ animation:surfaceDrift 10s ease-in-out infinite alternate
+}
+@keyframes surfaceDrift{from{transform:translate3d(-10px,3px,0);opacity:.5}to{transform:translate3d(14px,-6px,0);opacity:.84}}
+#map #islands button{isolation:isolate;overflow:visible}
+.tide{position:absolute;inset:-10%;transform:translateY(6%) scaleY(.79);pointer-events:none;z-index:-1}
+.me .tide{transform:translateY(2%) scaleY(.97)}
+.tide svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:center}
+.tide .crest{animation:shore 5.6s ease-in-out infinite}
+.tide .crest:last-child{animation-delay:-2.8s}
+#map #islands button:nth-child(even) .crest{scale:-1 1}
+@keyframes shore{
+ 0%{transform:scale(1.19);opacity:0}
+ 28%{opacity:.82}
+ 62%{transform:scale(.986);opacity:1}
+ 100%{transform:scale(1.07);opacity:0}
+}
+.quiet .crest,.free .crest,#map[inert] .crest,#map:not(.free) button:not(.current) .crest{display:none}
+#map[inert]:before{animation-play-state:paused}
+#map #islands .me img,#map.night #islands .me img{width:70%;height:70%;border:6px solid white;box-shadow:0 4px 0 #086a7a,0 12px 19px #174d6644}
+#map #islands .detail.d-home,#map.night #islands .detail.d-home{inset:14%;border:none}
+#map .mast{background:linear-gradient(#d7fff48f,transparent)}
+#map .brand:after{background:#078298}
+#map .tools,#map #dock,#map #motion,#map #zoom,#map #resume{
+ color:#08394c;background:#fffef6f5;border:1px solid #fff;box-shadow:0 4px 14px #07465c24
+}
+#map #card{background:linear-gradient(135deg,#fffef7,#f6fffd);border:1px solid white;border-radius:24px;box-shadow:0 6px 0 #10778955,0 16px 32px #064b6526}
+#map #copy h1,#map #copy h2{color:#08364b}
+#map #copy p{color:#345565}
+#map #copy small,#map #copy strong,#map #advance,#map #repo,#map #tip,#map #zoom button,#map #dock button{color:#07566c}
+#map #copy strong{border-color:#b3dddd}
+#map #copy h1:after{color:#078f97}
+#map #copy small:before,#map #motion:before{background:#ff8049;box-shadow:0 0 0 3px #ff804920}
+.quiet #map #motion:before{background:#859aa5;box-shadow:none}
+#map .tools .btn-nav,#map #inside,#map #resume,#map.free #islands button.current span{background:#073f56;color:white}
+#map #dock button:hover,#map #zoom button:hover,#map .tools button:hover{background:#d2f8f2;color:#073f56}
+#map #rail button:before{background:#06557142}
+#map #rail button[aria-current=true]:before{background:#073f56;box-shadow:none}
+#map :focus-visible,#map.night :focus-visible{outline-color:#07516f}
+#map.free #islands button:before{background:none;box-shadow:0 0 19px #eaffff;border:0}
+#map.free #islands button:after{border-color:white}
+
+/* Decorative shorelines stay behind all interactive elements. */
+.lagoon{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none}
+.lagoon .east{right:0;transform:scaleX(-1)}
+.lagoon .west{left:0}
+.palms,.pod{position:absolute;width:clamp(98px,12vw,215px)}
+.palms.west{bottom:7%}
+.palms.east{top:9%;width:clamp(85px,10vw,182px)}
+.pod{aspect-ratio:1.54;--time:7s;--offset:-1s}
+.pod.west{top:22%}
+.pod.east{bottom:20%;--time:8.6s;--offset:-4.8s}
+.pool{position:absolute;inset:0 0 12%;overflow:hidden}
+.swim{position:absolute;width:44%;left:0;bottom:0;animation:crossing var(--time) linear var(--offset) infinite}
+.swim svg{width:100%;display:block;overflow:visible;animation:breach var(--time) linear var(--offset) infinite}
+.fluke{transform-origin:25px 49px;animation:kick 1s ease-in-out infinite alternate}
+@keyframes kick{from{transform:rotate(-16deg)}to{transform:rotate(17deg)}}
+@keyframes crossing{
+ 0%{transform:translateX(-30%)}
+ 52%,100%{transform:translateX(160%)}
+}
+@keyframes breach{
+ 0%,52%,100%{transform:translateY(160%) rotate(0)}
+ 8%{transform:translateY(108%) rotate(-55deg)}
+ 14%{transform:translateY(22%) rotate(-46deg)}
+ 20%{transform:translateY(-40%) rotate(-32deg)}
+ 26%{transform:translateY(-76%) rotate(-12deg)}
+ 30%{transform:translateY(-81%) rotate(6deg)}
+ 34%{transform:translateY(-72%) rotate(25deg)}
+ 40%{transform:translateY(-27%) rotate(52deg)}
+ 46%{transform:translateY(53%) rotate(69deg)}
+ 50%{transform:translateY(132%) rotate(72deg)}
+}
+.spray,.wake{position:absolute;left:14%;bottom:11%;width:15%;height:27%;transform-origin:center bottom;animation:splash var(--time) ease-out var(--offset) infinite}
+.spray{background:radial-gradient(ellipse at 15% 44%,white 6%,transparent 9%),radial-gradient(ellipse at 85% 50%,white 7%,transparent 10%),radial-gradient(ellipse at 53% 12%,white 5%,transparent 8%),radial-gradient(ellipse at 36% 82%,#e2ffff 11%,transparent 15%),radial-gradient(ellipse at 68% 84%,white 10%,transparent 13%)}
+.spray.land{left:74%;animation-name:landing}
+.wake{left:67%;width:30%;height:9%;bottom:7%;border-radius:100%;border:2px solid white;animation-name:disperse}
+@keyframes splash{0%,9%{opacity:0;transform:scale(.15)}14%{opacity:1;transform:scale(1)}24%,100%{opacity:0;transform:scale(1.7,.3)}}
+@keyframes landing{0%,40%{opacity:0;transform:scale(.15)}46%{opacity:1;transform:scale(1.45)}57%,100%{opacity:0;transform:scale(2,.2)}}
+@keyframes disperse{0%,43%{opacity:0;transform:scale(.1)}47%{opacity:1}69%,100%{opacity:0;transform:scale(1.6)}}
+.quiet .pod,#map[inert] .lagoon{display:none}
+#map:not(.free) .palms.east{top:15%}
+#map:not(.free) .pod.east{bottom:12%}
+#map.free .pod.west{top:23%}
+#map.free .palms.west{bottom:11%}
+#reader.open{
+ --blue:#056579;--blue-dark:#06485c;--ink:#07394d;--muted:#34576a;--line:#bde2dd;
+ --wash:#eefbf9;--pale:#d7f6ef;--paper:#fffdf4;
+ background:radial-gradient(ellipse at 24% 12%,#d2fff3,transparent 53%),linear-gradient(150deg,#87e6de,#36bace 61%,#8debdc);
+ color:var(--ink);padding-bottom:70px;overflow-x:hidden
+}
+#reader .lagoon{position:fixed;top:64px;background:inherit}
+#reader .lagoon:before{content:"";position:absolute;inset:-32px;background:radial-gradient(ellipse 12px 5px at 12px 0,transparent 67%,#ffffff91 72% 87%,transparent 94%) 0 0/98px 86px,radial-gradient(ellipse 12px 5px at 12px 0,transparent 67%,#ffffff91 72% 87%,transparent 94%) 23px 0/98px 86px;animation:surfaceDrift 9s ease-in-out infinite alternate}
+#reader .readerbar{height:64px;background:#fffdf5;border:0;padding-inline:4%}
+#reader .readerbar button{background:#083f56;color:#fff;border:none}
+#reader #all{background:#ddf7f2;color:var(--ink)}
+#reader #jumpbar{background:#e1faf6;border:0;box-shadow:0 5px 16px #0d546218;scrollbar-width:thin}
+#jumpbar button:hover,#jumpbar button:focus-visible{background:#fffdf5;color:#07495a;border-radius:22px}
+#reader .section{background:none;border:0;padding:14px 0}
+#reader .section:first-of-type{padding-top:26px}
+#reader .container,#reader .footer{
+ position:relative;width:min(74%,1160px);margin:auto;background:linear-gradient(145deg,#fffef7,#f5fffd);border:1px solid #fff;border-radius:28px;padding:clamp(22px,3vw,46px);box-shadow:0 5px 0 #0d758245,0 12px 26px #07536819
+}
+#reader .footer{margin-top:16px;padding-block:18px}
+#reader .section-tag{font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+#reader .section-tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#fb874d;box-shadow:0 0 0 4px #fed9b87a}
+#reader .section-title{font-size:clamp(28px,3.3vw,46px);margin-bottom:25px}
+#reader .about-grid{gap:clamp(18px,3vw,40px)}
+#reader :is(.skill-category,.exp-card,.project-card,.cert-card,.contact-big-card,.info-card){border-color:#c6e5df;background:#fff;border-radius:17px}
+#reader :is(.info-card>i,.skill-icon,.exp-logo-wrap,.cert-icon,.contact-big-icon){background:#d8f5f0;border-color:#bde9e1}
+#reader :is(.skill-tags,.exp-tags,.project-tech) span{background:#ebfaf7;color:#164d5d;border-color:#ccece7}
+#reader .teaching-skill{background:linear-gradient(115deg,#fafffd,#daf7ef)}
+#reader .project-card:before{background:#169ca6}
+#reader .social-link,#reader .exp-doc-btn{background:white;border-color:#b9e4df}
+#reader .pod,#reader .palms{width:min(12vw,215px)}
+#reader .palms.east{top:8%}
+#reader .pod.east{bottom:16%}
+#reader .palms.west{bottom:3%}
+#reader .pod.west{top:23%}
+@media(max-width:1280px){
+ #reader .projects-grid,#reader .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #reader .teaching-skill{grid-column:auto}
+ #reader .certs-grid,#reader .contact-cards-grid{grid-template-columns:1fr}
+}
+@media(max-width:1020px){
+ #reader .exp-grid,#reader .about-grid{grid-template-columns:1fr}
+ #reader .container,#reader .footer{width:79%}
+ #reader .pod,#reader .palms{width:10vw}
+}
+@media(max-width:760px){
+ #reader .container,#reader .footer{width:93%;padding:19px 15px;border-radius:21px}
+ #reader .section:first-of-type{padding-top:104px}
+ #reader .section{padding:10px 0}
+ #reader .lagoon{top:112px}
+ #reader.focused .lagoon{top:64px}
+ #reader .palms.west,#reader .palms.east{top:0;width:65px}
+ #reader .pod.west{width:108px;top:11px;left:calc(50% - 54px)}
+ #reader .pod.east{display:none}
+ #reader .projects-grid,#reader .skills-grid{grid-template-columns:1fr}
+ #reader .project-card:last-child{grid-column:auto}
+ #reader .section-title{font-size:27px}
+ #reader .skill-category,#reader .project-card,#reader .exp-card{padding:17px}
+ #reader .cert-card{padding:14px 11px;gap:10px}
+ #reader .about-text p{font-size:15px}
+ #reader .section:first-of-type:not([hidden])~.section{padding-top:10px}
+ #reader.focused .section:not([hidden]){padding-top:104px}
+}
+#map.compact .palms.west,#map.compact .palms.east{width:16vw;max-width:85px;top:auto;bottom:10%}
+#map.compact .pod.west,#map.compact .pod.east{width:19vw;max-width:100px;top:17%;bottom:auto}
+#map.compact .pod.east{top:39%}
+#map.compact:not(.free) .palms.west,#map.compact:not(.free) .palms.east{bottom:auto;top:32%;width:14vw}
+#map.compact.free .pod.west,#map.compact.free .pod.east{top:10%}
+#map.compact.free .palms.west,#map.compact.free .palms.east{bottom:17%}
+#map.widePhone .pod,#map.widePhone .palms{width:10vw}
+/* Keep the shoreline visible beside the overview on wide screens. */
+@media(min-width:761px){
+ #map.free .pod.west{top:24%}
+ #map.free .pod.east{bottom:23%}
+ #reader .contact-big-info,#reader .about-grid>*{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+ #reader .about-links{gap:7px}
+ #reader .social-link{padding:9px 11px;font-size:14px}
+ #reader .contact-big-card{padding:15px;gap:12px}
+ #reader .contact-big-value{font-size:15px}
+ #reader .section-title{overflow-wrap:anywhere}
+ #reader .availability-badge{padding-inline:12px;line-height:1.5}
+ #reader .footer{padding-bottom:48px}
+}
