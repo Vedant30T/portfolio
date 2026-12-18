@@ -108,11 +108,11 @@ const card=$("card");
 const github=Array.from(document.querySelectorAll(".project-card"),c=>c.querySelector(".project-link")?.href);
 const lerpView=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),u:mix(a.u,b.u,t)});
 function view(i,overview=free) {
- if(overview){const u=base*scale;return {x:w/2+.27*u+dx,y:h/2-.03*u+dy,u}}
- const available=Math.max(100,h-cardHeight-144);
+ if(overview){const u=base*scale;return {x:w/2+.27*u+dx,y:h/2-.03*u+dy-(small?30:0),u}}
+ const available=Math.max(90,h-cardHeight-(small?205:144));
  const u=small?Math.min(w*.89,available*1.03):Math.min(w*.54,h*.81,790);
  return {x:(small?w/2:w*(i%2?.706:.294))-places[i].x*u,
- y:(small?59+available*.48:h*.48)-places[i].y*u,u};
+ y:(small?80+available*.5:h*.48)-places[i].y*u,u};
 }
 function flight(from,to,t){
  const middle=4*t*(1-t);
@@ -185,7 +185,7 @@ function setStop(k){
  if(at>=0)buttons[at].classList.remove("current");
  at=k;buttons[k].classList.add("current");card.classList.toggle("left",k%2===1);card.scrollTop=0;
  const {id,name,tag,summary,fact,section,item}=places[k];
- $("copy").innerHTML='<small>'+tag+'</small><h'+(k?2:1)+'>'+name+'</h'+(k?2:1)+'><p>'+summary+'</p><strong>'+fact+'</strong>';
+ $("copy").innerHTML='<small>'+tag+'</small><h'+(k?2:1)+'>'+name+'</h'+(k?2:1)+'><p>'+(k?summary:'<span class="introWide">'+summary+'</span><span class="introPhone">I build full-stack web apps, analyse digital evidence and teach Python.</span>')+'</p><strong>'+fact+'</strong>';
  $("inside").textContent=section==="projects"?(item==null?"All projects":"Project details"):({about:"About me",skills:"All skills",experience:"View experience",certifications:"View certificates",contact:"Contact me"})[section];
  if(id==="teaching")$("inside").textContent="Teaching details";
  if(id==="development")$("inside").textContent="View internship";
@@ -201,7 +201,14 @@ function setStop(k){
 function layout(){
  drag=null;pending=0;if(anim)finish();travel=0;
  w=map.clientWidth;h=map.clientHeight;small=narrow.matches&&!landscape.matches;
- base=Math.max(16,Math.min((w-24)/8.65,(h-144)/7.2));
+ const dark=small||landscape.matches;
+ map.classList.toggle("compact",small);
+ map.classList.toggle("widePhone",landscape.matches);
+ if(night!==dark){
+   night=dark;density=night?144:210;
+   map.classList.toggle("night",night);bake();
+ }
+ base=Math.max(16,Math.min((w-24)/8.65,(h-(small?215:144))/7.2));
  cardHeight=card.offsetHeight;card.classList.toggle("scrollable",card.scrollHeight>card.clientHeight+1);
  if(!free){scale=1;dx=dy=0}
  cam=view(at);paint();
@@ -223,16 +230,16 @@ const borders=places.map(({x,y},j)=>[0,1,2].map(q=>{
  shape.closePath();return shape;
 }));
 // Draw the route and coastlines once. Move this single layer with the islands.
-const density=narrow.matches||landscape.matches?144:210;
+let night,density;
 function bake(){
  canvas.width=9*density;canvas.height=7.2*density;
  canvas.style.width=canvas.width+"px";canvas.style.height=canvas.height+"px";
  ctx.setTransform(density,0,0,density,4.8*density,3.6*density);
- ctx.lineWidth=.004;ctx.strokeStyle="#3581979a";ctx.setLineDash([.013,.018]);
+ ctx.lineWidth=.004;ctx.strokeStyle=night?"#84ffd599":"#3581979a";ctx.setLineDash([.013,.018]);
  ctx.stroke(routePath);ctx.setLineDash([]);
  borders.forEach(rings=>rings.forEach((ring,q)=>{
-  ctx.lineWidth=.0035;ctx.strokeStyle=["#26758477","#47869e4d","#47869e2b"][q];
-  if(!q){ctx.fillStyle="#ecfffa99";ctx.fill(ring)}ctx.stroke(ring);
+  ctx.lineWidth=.0035;ctx.strokeStyle=night?["#6af4c870","#54d8ae44","#58ecc02b"][q]:["#26758477","#47869e4d","#47869e2b"][q];
+  if(!q){ctx.fillStyle=night?"#33dda516":"#ecfffa99";ctx.fill(ring)}ctx.stroke(ring);
  }));
 }
 function paint(){
@@ -282,7 +289,7 @@ map.addEventListener("pointerdown",e=>{
  skipClick=false;
  if(free&&anim)finish();
  if(!free){
-   if(e.pointerType==="mouse"||e.target.closest(".mast,#rail,#dock"))return;
+   if(e.pointerType==="mouse"||e.target.closest(".mast,#rail,#dock,#motion"))return;
    if(e.target.closest("#card")&&card.scrollHeight>card.clientHeight+1)return;
    drag={tour:true,x:e.clientX,y:e.clientY,id:e.pointerId,from:cam,
      busy:anim,prev:e.clientY,time:performance.now(),speed:0,amount:0,dir:0};
@@ -399,7 +406,7 @@ const findHash=()=>Math.max(0,places.findIndex(p=>"#"+p.id===location.hash));
 const initial=findHash();
 reader.hidden=true;reader.querySelector(".readerbar").hidden=false;map.hidden=false;
 if("scrollRestoration" in history)history.scrollRestoration="manual";
-bake();setStop(initial);layout();
+setStop(initial);layout();
 window.addEventListener("resize",layout);
 window.addEventListener("hashchange",()=>go(findHash(),true));
 
