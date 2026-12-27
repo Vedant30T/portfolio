@@ -2729,7 +2729,7 @@ function makePaint27(){
 
 // Voyage — perspective river and street renderer. Local units, positive Z forward.
 function createVoyage(){
- const root=$('city34'),canvas=$('film34');let ctx=canvas.getContext('2d',{alpha:false}),copy=$('copy34'),work=$('work34'),end=$('end34'),seek=$('seek34'),index=$('index34');
+ const root=$('city34'),canvas=$('film34');let ctx=canvas.getContext('2d',{alpha:false}),copy=$('copy34'),work=$('work34'),end=$('end34'),index=$('index34');
  const {sin,cos,PI,exp,abs,min,max,floor}=Math, tau=2*PI;
  let W,H=720,F,C,Y,eye,dusk=true,portrait,play=true,t=0,target=0,raf=0,prev=0,time=0,scene='',old=-1,drag=null,lastWheel=0;
  const stops=[0,10.4,15.7,18.6,24,31.6],titles=['Paris','Profile','Skills','Research','Work','Contact'];
@@ -3435,9 +3435,8 @@ function createVoyage(){
   work.hidden=!u;
   if(u){work.style.opacity=u;work.style.transform='translateY(-50%) scale('+(.7+u*.3)+')';gallery.style.transform='translateX('+((23.7-t)*1.6)+'%)'}
 
-  seek.value=t;
   const step=t<8.4?0:t<12.6?1:t<17?2:t<21?3:t<26?4:5;
-  if(old!==step){old=step;$('chapter34').textContent='0'+(step+1)+' / '+titles[step]}
+  old=step;
  }
  const gallery=$('gallery34');
  const items=[['NetPulse','net.webp','NetPulse'],['Evenzaa','event.webp','Evenzaa'],['AI Evidence','evidence.webp','AI_Digital_Evidence'],['QuickEvent Hub','shop.webp','QuickEvent-Hub'],['O-X-O','board.webp','oxo'],['Research','award.webp','']];
@@ -3453,7 +3452,7 @@ function createVoyage(){
   canvas.width=Math.round(w*factor);canvas.height=Math.round(h*factor);portrait=w<h;W=H*w/h;C=W/2;F=min(660,max(330,W*.51));draw()
  }
  function playing(on){
-  play=on;$('play34').textContent=on?'II':'▶';$('play34').setAttribute('aria-label',on?'Pause journey':'Play journey')
+  play=on;root.dataset.playing=String(on)
  }
  function tick(now){
   if(!voyage)return;
@@ -3476,31 +3475,57 @@ function createVoyage(){
   const b=document.createElement('button');b.textContent='0'+(i+1)+'  /  '+title;b.onclick=()=>{index.close();goTo(stops[i]||1.6,true)};index.querySelector('div').append(b)
  }
  $('select34').onclick=openChooser;$('menu34').onclick=()=>index.showModal();$('hide34').onclick=()=>index.close();
- $('prev34').onclick=()=>step(-1);$('next34').onclick=()=>step(1);
  $('start34').onclick=()=>{t=target=0;playing(true)};
- $('play34').onclick=()=>{if(!play&&target>=33)t=target=0;playing(!play)};
- seek.oninput=()=>{playing(false);t=target=min(33,max(.9,+seek.value));draw()};
  root.addEventListener('wheel',e=>{
-  if(e.ctrlKey||index.open||e.target.closest('.profile,.research')&&copy.scrollHeight>copy.clientHeight)return;
+  tap=null;if(e.ctrlKey||index.open||e.target.closest('.profile,.research')&&copy.scrollHeight>copy.clientHeight)return;
   e.preventDefault();let v=e.deltaY||e.deltaX;
   goTo(target+Math.sign(v)*min(.66,abs(v)*(e.deltaMode?.15:.0055))*(target>12&&target<20?.65:1));
  },{passive:false});
- end.onpointerenter=()=>{if(!end.hidden)playing(false)};
- root.onpointerdown=e=>{if(e.target.closest('button,a,input,dialog,.profile,.research'))return;drag={x:e.clientX,y:e.clientY,t:target};root.setPointerCapture(e.pointerId)};
- root.onpointermove=e=>{if(!drag)return;let x=drag.x-e.clientX,y=drag.y-e.clientY;if(abs(x)+abs(y)>5)goTo(drag.t+6*(abs(y)>abs(x)?y/root.clientHeight:x/root.clientWidth))};
- root.onpointercancel=root.onpointerup=()=>drag=null;
+ let tap=null;
+ function toggleJourney(){
+  tap=null;
+  if(!play&&t>=33)t=0;
+  target=t;
+  playing(!play)
+ }
+ const blocked='button,a,input,dialog,[role="button"]';
+ root.onpointerdown=e=>{
+  if(e.isPrimary===false||e.button!==0||index.open||chooser.open||e.target.closest(blocked)){
+   drag=tap=null;return
+  }
+  const panel=e.target.closest('.profile,.research,.skills');
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t,down:e.timeStamp,moved:false,
+        scroll:panel&&panel.scrollHeight>panel.clientHeight+1};
+  if(!drag.scroll&&root.hasPointerCapture&&!root.hasPointerCapture(e.pointerId)&&e.isTrusted)root.setPointerCapture(e.pointerId)
+ };
+ root.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const x=drag.x-e.clientX,y=drag.y-e.clientY;
+  if(!drag.moved&&Math.hypot(x,y)<10)return;
+  drag.moved=true;tap=null;
+  if(!drag.scroll)goTo(drag.t+6*(abs(y)>abs(x)?y/root.clientHeight:x/root.clientWidth))
+ };
+ root.onpointercancel=()=>{drag=tap=null};
+ root.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const d=drag;drag=null;
+  if(d.moved||e.timeStamp-d.down>300||Math.hypot(d.x-e.clientX,d.y-e.clientY)>12){tap=null;return}
+  if(tap&&tap.type===e.pointerType&&e.timeStamp-tap.time<=375&&Math.hypot(tap.x-e.clientX,tap.y-e.clientY)<36){
+   toggleJourney()
+  }else tap={x:e.clientX,y:e.clientY,time:e.timeStamp,type:e.pointerType}
+ };
  window.addEventListener('keydown',e=>{
-  if(!voyage||index.open||chooser.open||e.target===seek)return;
+  if(!voyage||index.open||chooser.open)return;
   if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Escape','Home','End',' '].includes(e.key)){
    if(e.key===' '&&e.target.closest('button,a'))return;
    e.preventDefault();e.stopImmediatePropagation();
-   if(e.key==='Escape')openChooser();else if(e.key===' ')playing(!play);else if(e.key==='Home')goTo(1.5);else if(e.key==='End')goTo(31.5);else step(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)
+   if(e.key==='Escape')openChooser();else if(e.key===' ')toggleJourney();else if(e.key==='Home')goTo(1.5);else if(e.key==='End')goTo(31.5);else step(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)
   }
  },true);
  window.addEventListener('resize',()=>{if(voyage)size()});
  return {open(){
   root.hidden=false;map.inert=true;map.style.visibility='hidden';root.focus({preventScroll:true});
-  prev=time=0;old=-1;playing(full&&!matchMedia('(prefers-reduced-motion: reduce)').matches);t=target=play?.15:1.6;size();raf=requestAnimationFrame(tick)
+  prev=time=0;old=-1;tap=drag=null;playing(false);t=target=1.6;size();raf=requestAnimationFrame(tick)
  },close(){cancelAnimationFrame(raf);if(index.open)index.close();root.hidden=true;drag=null;map.inert=false;map.style.visibility=''}}
 }
 

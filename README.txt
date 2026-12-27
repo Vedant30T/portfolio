@@ -1,4 +1,4 @@
-Vedant Atlas v49
+Vedant Atlas v50
 Open index.html directly. Keep assets, script.js, style.css and netlify.toml beside it.
 Select Themes or press D to open the theme map.
 The signs switch directly from Beach to Story to Orbit to Paint to Voyage to Arc and back to Beach.
@@ -22,7 +22,7 @@ Paint theme. Five brushes draw the page. After painting, the brushes settle in a
 Scroll to reveal the painted headings and project illustrations. Drag the divider to compare the five illustrated projects. Use Research for the team publication and Journey to view credentials. The project visuals are illustrations, not live dashboard data. Select a journey row to read more.
 The display typeface Bebas Neue is included under the SIL Open Font License in assets/OFL.txt.
 
-Voyage plays a stylized city journey. Drag or scroll to take over. Use the chapter menu for projects and contact links. Append ?voyage to the main URL to open Voyage directly.
+Voyage opens in manual mode. Double-tap the scene, double-click or press Space to play or pause. Swipe or scroll for manual control. Use the chapter menu for projects and contact links. Append ?voyage to the main URL to open Voyage directly.
 
 Open ?arc for the Arc theme. The next visit after Arc opens Beach.
 
